@@ -1,8 +1,6 @@
 name: ci
-# Blocks on the shared-shell pin (room_static_check --fail-on-stale against
-# FACTORY.lock) and the legal-bar lint. Findings already recorded in
-# .room_static_baseline.json are warnings. A new finding fails the job.
-# No secrets. No paid services. Factory SHA comes from FACTORY.lock.
+# Thin caller. The gate lives in subx-factory at this SHA, not in this repo.
+# No secrets. No paid services.
 on:
   pull_request:
   push:
@@ -10,24 +8,8 @@ on:
 permissions: { contents: read }
 jobs:
   check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          path: room
-          persist-credentials: false
-      - name: Read factory SHA from FACTORY.lock
-        id: factory_sha
-        working-directory: room
-        run: |
-          python3 -c 'import json,os,re; sha=json.load(open("FACTORY.lock"))["sourceCommit"].strip().lower(); assert re.fullmatch(r"[0-9a-f]{40}", sha), sha; open(os.environ["GITHUB_OUTPUT"],"a").write("sha=%s\n"%sha)'
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          repository: jebbdykstra99/subx-factory
-          ref: ${{ steps.factory_sha.outputs.sha }}
-          path: factory
-          persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
-        with: { python-version: '3.13.18' }
-      - name: Shell pin, legal bar, and new findings
-        run: python3 room/.github/scripts/room_ci_check.py --room room --factory factory
+    uses: jebbdykstra99/subx-factory/.github/workflows/room-static-check.yml@996526dbae101303933458500828ec91a15121dc
+    with:
+      expect_indexable: true
+      fail_on_stale: true
+      factory_ref: 996526dbae101303933458500828ec91a15121dc
