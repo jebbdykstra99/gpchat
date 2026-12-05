@@ -10,12 +10,12 @@
     "styles.css": "9b3ecefd4f8c7da1355e3e8ae035a1e7e5fff3c7a514f951cbde2fdd67e227b8",
     "factory-hero.js": "7053fb269848461b800f09c41fd6d19c694606ea0e058a0d00c7d1b217b5e64c",
     "factory-md.js": "fbbdb939b28c8d972446a48be87b4d5e28bf9e8ffc5b76e25d83e14365979102",
-    "factory-shell.css": "080fd6211b140d8653ac137ef9dcfbdd44e22f2e8e49ef6ff3912dd8cbb64ed7"
+    "factory-shell.css": "982557ce08495a39db6fa70a40bad65aff43c6eaf46bb14663f2c8bcb088f543"
   },
   "keepFiles": [],
   "exceptions": "see subx-factory EXCEPTIONS.md",
   "fork": "room factory.js is a fork of v1.2.10 shared-shell sign-in, with the blocked-popup preload and SubX cat home link ported in; room-specific code is kept; factory-signin.js is byte-exact from bc90c00d84c5bf20d3bfb17afb42ba809e565d9a",
-  "stampedAt": "2026-12-05T23:26:35Z",
+  "stampedAt": "2026-12-05T23:52:42Z",
   "masterRef": "subx-factory cursor/signin-popup-redirect-2026-11-12 @ 0f98fa1f8dc1fb2b81db3bf7e8e407fb43537a2e (FACTORY_RELEASE.json v1.2.10, factory-signin.js sha256 51ce100803d5cc7270fbfa488841cb75594b8c0bf092ee41c28460c1d4105958, 24583 B; factory.js sha256 87a6e29acfc1b393e4e9408082d7803c3bcd08c63ecfe5d6946bac58258f1e69 unchanged). A rejected redirect result replaces the normal button block and keeps its failure message.",
-  "sourceCommit": "b0b53388fce64d52500652154c49a6fb3c8a13cc"
+  "sourceCommit": "58bd30a8c0fea5fd473f74c585370a9a80d59e21"
 }
