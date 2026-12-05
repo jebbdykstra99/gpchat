@@ -8,8 +8,8 @@ on:
 permissions: { contents: read }
 jobs:
   check:
-    uses: jebbdykstra99/subx-factory/.github/workflows/room-static-check.yml@996526dbae101303933458500828ec91a15121dc
+    uses: jebbdykstra99/subx-factory/.github/workflows/room-static-check.yml@7e2c3261101790b940e8f2d990441fff3efce0ec
     with:
       expect_indexable: true
       fail_on_stale: true
-      factory_ref: 996526dbae101303933458500828ec91a15121dc
+      factory_ref: 7e2c3261101790b940e8f2d990441fff3efce0ec
