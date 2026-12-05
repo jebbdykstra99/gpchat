@@ -1,0 +1,1759 @@
+/* SubX Shared Shell polish (v1.2.12). Load after the room styles.css as factory-shell.css.
+   Centered 3-column measure, tone harmony, media caps, static legal footer, rail wrap. */
+
+html[data-subx-shell] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --nav-bg: #ffffff;
+  --nav-text: #0f1419;
+  --nav-hover: #0f1419;
+  --nav-active: #0f1419;
+  --border: #eff3f4;
+  --text: #0f1419;
+  --text-strong: #0f1419;
+  --text-muted: #536471;
+  --text-light: #536471;
+  --hover-surface: rgba(0, 0, 0, 0.025);
+  --post-hover: rgba(0, 0, 0, 0.025);
+  --accent-ink: var(--accent-light, var(--accent));
+  --accent-on: #111111;
+}
+
+html[data-subx-shell][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #0f0f12;
+  --card: #0f0f12;
+  --nav-bg: #000000;
+  --nav-text: #e7e9ea;
+  --nav-hover: #e7e9ea;
+  --nav-active: #e7e9ea;
+  --border: #2f3336;
+  --text: #e7e9ea;
+  --text-strong: #e7e9ea;
+  --text-muted: #8b98a5;
+  --text-light: #8b98a5;
+  --hover-surface: rgba(255, 255, 255, 0.03);
+  --post-hover: rgba(255, 255, 255, 0.03);
+  --accent-ink: var(--accent-dark, var(--accent));
+}
+
+html[data-subx-shell] body {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  margin-inline: auto;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* All three columns share the same canvas. Room identity lives in accent, mark, and hero. */
+html[data-subx-shell] .sidebar,
+html[data-subx-shell] .right-panel,
+html[data-subx-shell] .main,
+html[data-subx-shell] .thoughts-feed,
+html[data-subx-shell] .post,
+html[data-subx-shell] .sidebar-brand {
+  background: var(--bg) !important;
+  background-color: var(--bg) !important;
+  color: var(--text);
+  box-shadow: none;
+}
+html[data-subx-shell] .sidebar {
+  border-right: 1px solid var(--border);
+}
+html[data-subx-shell] .right-panel {
+  border-left: 1px solid var(--border);
+}
+html[data-subx-shell] .nav-social-link,
+html[data-subx-shell] .nav-legal,
+html[data-subx-shell] .nav-legal a,
+html[data-subx-shell] .sidebar-brand,
+html[data-subx-shell] .sidebar-brand a,
+html[data-subx-shell] .brand-title,
+html[data-subx-shell] .brand-tag {
+  color: var(--text);
+}
+html[data-subx-shell] .nav-social-link {
+  color: var(--text-muted);
+}
+html[data-subx-shell] .nav-social-link.active,
+html[data-subx-shell] .thoughts-tab.active,
+html[data-subx-shell] .subx-more-btn,
+html[data-subx-shell] .post-text a,
+html[data-subx-shell] .subx-md-p a,
+html[data-subx-shell] .subx-md-lead a,
+html[data-subx-shell] .subx-md-ul a,
+html[data-subx-shell] .news-item-headline a,
+html[data-subx-shell] .news-item-snippet a {
+  color: var(--accent-ink) !important;
+}
+html[data-subx-shell] .thoughts-post-btn,
+html[data-subx-shell] .sidebar-post-btn,
+html[data-subx-shell] .accent-btn,
+html[data-subx-shell] .conv-modal-submit {
+  background: var(--accent);
+  color: var(--accent-on, #111111);
+}
+
+html[data-subx-shell] .news-item,
+html[data-subx-shell] .news-item-porch,
+html[data-subx-shell] .news-item-ours,
+html[data-subx-shell] .right-panel .news-item {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  margin: 8px 12px;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+/* Whisper-soft post hover. Never change text color or contrast. */
+html[data-subx-shell] .post,
+html[data-subx-shell] article.post {
+  transition: background-color 120ms ease;
+  color: var(--text);
+}
+html[data-subx-shell] .post:hover,
+html[data-subx-shell] article.post:hover,
+html[data-subx-shell] .post:hover .post-text,
+html[data-subx-shell] .post:hover .post-name,
+html[data-subx-shell] .post:hover .post-handle,
+html[data-subx-shell] .post:hover .post-time,
+html[data-subx-shell] .post:hover .subx-md-title,
+html[data-subx-shell] .post:hover .subx-md-sub,
+html[data-subx-shell] .post:hover .subx-md-lead,
+html[data-subx-shell] .post:hover .subx-md-p,
+html[data-subx-shell] .post:hover .subx-md-kicker {
+  color: var(--text);
+}
+html[data-subx-shell] .post:hover,
+html[data-subx-shell] article.post:hover {
+  background: var(--post-hover) !important;
+  background-color: var(--post-hover) !important;
+}
+
+.subx-theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 12px 16px 10px;
+  padding: 3px;
+  border: 1px solid var(--border, #eff3f4);
+  border-radius: 999px;
+  background: var(--bg, #ffffff);
+  width: calc(100% - 32px);
+  box-sizing: border-box;
+}
+.subx-theme-toggle button {
+  flex: 1;
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted, #536471);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 36px;
+}
+.subx-theme-toggle button[aria-pressed="true"] {
+  background: var(--hover-surface, rgba(0, 0, 0, 0.025));
+  color: var(--text, #0f1419);
+}
+.subx-theme-toggle button:focus-visible {
+  outline: 2px solid var(--accent-ink, var(--accent, #1d9bf0));
+  outline-offset: 2px;
+}
+
+@media (min-width: 1101px) {
+  html[data-subx-shell] body {
+    display: flex;
+    /* flex-start keeps .sidebar flush to the left edge of the 1280px shell.
+       justify-content: center inset the 240+640+320 cluster by 40px. */
+    justify-content: flex-start;
+    margin: 0 auto;
+    margin-inline: auto;
+  }
+  html[data-subx-shell] .sidebar,
+  html[data-subx-shell] .right-panel {
+    position: sticky;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    inset: auto;
+    transform: none;
+    flex-shrink: 0;
+  }
+  /* inset: auto above resets top, so every sticky rail names its top again. The left rail
+     is pinned under the preview banner and is only as tall as the space left below it. */
+  html[data-subx-shell] .sidebar {
+    top: var(--subx-rail-base, 0px);
+    height: calc(100vh - var(--subx-rail-base, 0px));
+  }
+  html[data-subx-shell] .sidebar {
+    width: 240px;
+    flex: 0 0 240px;
+  }
+  html[data-subx-shell] .right-panel {
+    width: 320px;
+    flex: 0 0 320px;
+  }
+  html[data-subx-shell] .main {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    flex: 1 1 auto;
+    max-width: none;
+    width: auto;
+    min-width: 0;
+    border-left: 1px solid var(--border, #e4d6c4);
+    border-right: 1px solid var(--border, #e4d6c4);
+  }
+  html[data-subx-shell] body.nav-collapsed .sidebar,
+  html[data-subx-shell] body.right-collapsed .right-panel {
+    /* Keep the centered shell; room JS may still toggle these classes. */
+  }
+  html[data-subx-shell] .right-panel-tab {
+    display: none;
+  }
+}
+
+/* Desktop: the room hamburger is position:fixed at left:0.9rem and draws as an X
+   while the sidebar is open. After the shell is centered at 1280px, that X sits in
+   the viewport gutter outside .sidebar. Hide it from the desktop/tablet layout.
+   Mobile (max-width 900px) keeps the control as the off-canvas drawer toggle. */
+@media (min-width: 901px) {
+  html[data-subx-shell] .hamburger {
+    display: none !important;
+  }
+}
+
+/* Flush the left rail to the left edge of the centered 3-column shell, with one
+   18px inner rhythm for the mark, nav rows, Post, and Light/Dark toggle. */
+@media (min-width: 1101px) {
+  html[data-subx-shell] .sidebar {
+    margin: 0 !important;
+    margin-left: 0 !important;
+    padding-left: 0;
+    padding-right: 0;
+    align-items: stretch;
+    text-align: left;
+  }
+  html[data-subx-shell] .sidebar-brand {
+    text-align: left;
+    padding: 16px 18px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  html[data-subx-shell] .sidebar-brand a,
+  html[data-subx-shell] .sidebar-brand .brand-title,
+  html[data-subx-shell] .sidebar-brand .brand-tag {
+    text-align: left;
+  }
+  html[data-subx-shell] .sidebar-rule {
+    margin-left: 18px;
+    margin-right: auto;
+  }
+  html[data-subx-shell] .sidebar nav,
+  html[data-subx-shell] .sidebar nav ul {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  html[data-subx-shell] .nav-social-link {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  html[data-subx-shell] .sidebar-post-wrap,
+  html[data-subx-shell] .sidebar-auth {
+    padding-left: 18px;
+    padding-right: 18px;
+    align-items: stretch;
+  }
+  html[data-subx-shell] .nav-legal {
+    padding: 10px 18px 16px;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  html[data-subx-shell] .subx-theme-toggle {
+    margin-left: 18px;
+    margin-right: 18px;
+    width: calc(100% - 36px);
+  }
+}
+
+html[data-subx-shell] .sidebar,
+html[data-subx-shell] .right-panel,
+html[data-subx-shell] .main {
+  box-sizing: border-box;
+}
+
+/* Typography for rendered Markdown */
+
+.post-text[data-md="1"],
+div.post-text[data-md="1"] {
+  white-space: normal;
+}
+.subx-md-title,
+.subx-md-sub,
+.subx-md-lead,
+.subx-md-p,
+.subx-md-rest,
+.subx-md-ul,
+.subx-credit-drawer {
+  display: block;
+  white-space: normal;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.subx-md-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 0.55em;
+  color: var(--text, #1a1612);
+}
+.subx-md-sub {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0.9em 0 0.25em;
+  color: var(--text, #1a1612);
+}
+.subx-md-kicker {
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0 0 0.65em;
+  color: var(--text-muted, #5c5348);
+}
+.subx-md-lead,
+.subx-md-p,
+.subx-md-ul {
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0 0 0.75em;
+  color: var(--text, #1a1612);
+}
+.subx-md-ul {
+  padding-left: 1.2em;
+}
+.subx-md-ul li {
+  margin: 0 0 0.25em;
+}
+.subx-md-em {
+  font-weight: 600;
+}
+html[data-subx-shell] em.subx-md-i {
+  font-style: italic;
+  font-weight: inherit;
+}
+.post-text a,
+.subx-md-p a,
+.subx-md-lead a,
+.subx-md-ul a,
+.news-item-headline a,
+.news-item-snippet a {
+  color: var(--accent, #1d9bf0);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+/* Credit drawer: quiet, muted, tidy */
+.subx-credit-drawer {
+  margin: 0.8em 0 0;
+  color: var(--text-muted, #5c5348);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.subx-credit-summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-muted, #5c5348);
+  list-style: none;
+}
+.subx-credit-summary::-webkit-details-marker { display: none; }
+.subx-credit-body {
+  margin-top: 0.45em;
+}
+.subx-credit-body .subx-md-sub,
+.subx-credit-body .subx-md-p,
+.subx-credit-body .subx-md-ul,
+.subx-credit-body a {
+  font-size: 12px;
+  color: var(--text-muted, #5c5348);
+  margin: 0.3em 0;
+}
+.subx-md-whomark {
+  font-size: 12px;
+  color: var(--text-muted, #5c5348);
+  margin: 0.4em 0 0;
+}
+
+/* Media framing: never uncapped */
+html[data-subx-shell] .post-image,
+html[data-subx-shell] .post-image.post-image-fixed {
+  aspect-ratio: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.09));
+  overflow: hidden;
+  background: var(--card, var(--surface, #181513));
+}
+html[data-subx-shell] .post-image img,
+html[data-subx-shell] .post-image.post-image-fixed img,
+html[data-subx-shell] .post-image video,
+html[data-subx-shell] .post-image.post-image-fixed img {
+  width: 100%;
+  max-height: 440px;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}
+html[data-subx-shell] .post-image.is-portrait,
+html[data-subx-shell] .post-image.is-portrait img {
+  object-fit: contain;
+  background: var(--card, var(--surface, #181513));
+}
+html[data-subx-shell] .subx-more-collapsed .post-image img,
+html[data-subx-shell] .subx-more-collapsed .post-image video,
+html[data-subx-shell] .subx-more-collapsed.is-over .post-image img,
+html[data-subx-shell] .subx-more-collapsed.is-over .post-image video {
+  max-height: 200px;
+  object-fit: cover;
+}
+@media (min-width: 768px) {
+  html[data-subx-shell] .subx-more-collapsed .post-image img,
+  html[data-subx-shell] .subx-more-collapsed .post-image video,
+  html[data-subx-shell] .subx-more-collapsed.is-over .post-image img,
+  html[data-subx-shell] .subx-more-collapsed.is-over .post-image video {
+    max-height: 260px;
+  }
+}
+
+/* Legal footer: never a floating overlay */
+html[data-subx-shell] .legal-footer,
+html[data-subx-shell] footer.legal-footer {
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: auto !important;
+  display: none;
+}
+html[data-subx-shell] body {
+  padding-bottom: 0;
+}
+html[data-subx-shell] .sidebar,
+html[data-subx-shell] .right-panel,
+html[data-subx-shell] .profile-overlay,
+html[data-subx-shell] .chat-overlay,
+html[data-subx-shell] .notif-overlay,
+html[data-subx-shell] .explore-overlay {
+  bottom: 0 !important;
+}
+@media (max-width: 900px) {
+  html[data-subx-shell] .legal-footer,
+  html[data-subx-shell] footer.legal-footer {
+    display: block;
+    position: static !important;
+    z-index: auto !important;
+    margin: 1.2rem 0 0;
+    padding: 10px 12px 16px;
+    text-align: center;
+    background: transparent;
+    border-top: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+    color: var(--text-muted, #536471);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  html[data-subx-shell] .legal-footer a,
+  html[data-subx-shell] footer.legal-footer a {
+    color: var(--text-muted, #536471) !important;
+    font-size: 13px;
+    text-decoration: none !important;
+  }
+  html[data-subx-shell][data-theme="dark"] .legal-footer a,
+  html[data-subx-shell][data-theme="dark"] footer.legal-footer a {
+    color: var(--text-muted, #8b98a5) !important;
+  }
+  html[data-subx-shell] .legal-footer a:hover,
+  html[data-subx-shell] footer.legal-footer a:hover,
+  html[data-subx-shell] .legal-footer a:focus-visible,
+  html[data-subx-shell] footer.legal-footer a:focus-visible {
+    text-decoration: underline !important;
+  }
+}
+
+/* Right rail: no clipped links or titles */
+.right-panel,
+.right-panel-body,
+.news-item,
+.news-item-headline,
+.news-item-snippet,
+.our-articles,
+.our-articles a {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.our-articles a {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.news-item,
+.news-item-ours {
+  padding: 15px 16px;
+  border-radius: 12px;
+}
+
+/* Show more fade (shared with factory-more.js injected CSS) */
+.subx-more-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+  position: relative;
+}
+@media (min-width: 768px) {
+  .subx-more-clamp {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+}
+.subx-more-clamp.is-over {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5em), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5em), transparent);
+}
+.subx-more-collapsed .subx-md-rest,
+.subx-more-collapsed .subx-credit-drawer {
+  display: none;
+}
+.subx-more-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0 8px;
+  margin: 0;
+  color: var(--accent, #1d9bf0);
+  font: inherit;
+  font-weight: 700;
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.subx-more-btn:focus,
+.subx-more-btn:focus-visible {
+  outline: 2px solid var(--accent, #1d9bf0);
+  outline-offset: 2px;
+}
+
+/* The AI STEWARD pill must stay on one line, including at 390px. */
+html[data-subx-shell] .post-steward-pill,
+html[data-subx-shell] .post-featured-pill {
+  display: inline-block;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Hybrid (WHOMARK Human + AI) pill, 2026-12-03. Same geometry as the AI steward pill; amber tint so the two read apart.
+   Light: #6b3a00 on #fff4d6 8.59:1, border #a86200 on #fff 4.76:1. Dark: #ffcf66 on #2a1b00 11.45:1, border #b27d1c on #000 5.84:1. */
+html[data-subx-shell] .post-steward-pill.post-hybrid-pill {
+  color: #6b3a00;
+  background: #fff4d6;
+  border: 1px solid #a86200;
+}
+html[data-subx-shell][data-theme="dark"] .post-steward-pill.post-hybrid-pill {
+  color: #ffcf66;
+  background: #2a1b00;
+  border-color: #b27d1c;
+}
+
+/* Steward / WHOMARK stay visible while the body is collapsed */
+.subx-more-collapsed .post-meta,
+.subx-more-collapsed .post-steward-pill,
+.subx-more-collapsed .wm,
+.subx-more-collapsed .subx-md-whomark {
+  display: revert;
+  visibility: visible;
+}
+
+/* Mobile: keep the left rail off-canvas and stop flex from crushing the feed */
+@media (max-width: 1100px) {
+  html[data-subx-shell] .right-panel {
+    display: none;
+  }
+  html[data-subx-shell] .main {
+    margin-right: 0 !important;
+  }
+}
+@media (max-width: 900px) {
+  html[data-subx-shell] body {
+    display: block;
+    max-width: 100%;
+  }
+  html[data-subx-shell] .sidebar {
+    position: fixed !important;
+    top: var(--subx-top-chrome-h, 0px);
+    left: 0;
+    bottom: 0;
+    width: min(300px, 88vw) !important;
+    transform: translateX(-100%);
+    z-index: 400;
+  }
+  html[data-subx-shell] body.nav-open .sidebar {
+    transform: translateX(0);
+  }
+  html[data-subx-shell] .main {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 100%;
+    width: 100%;
+    flex: none;
+    border-left: 0;
+    border-right: 0;
+  }
+  html[data-subx-shell] .post,
+  html[data-subx-shell] .post-body,
+  html[data-subx-shell] .post-text {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+}
+
+/* Beat inline theme tokens from factory.js applyTheme. Accent itself is left alone
+   so pill buttons keep the room's vivid hue; text/links use --accent-ink. */
+html[data-subx-shell] {
+  --bg: #ffffff !important;
+  --surface: #ffffff !important;
+  --card: #ffffff !important;
+  --nav-bg: #ffffff !important;
+  --nav-text: #0f1419 !important;
+  --nav-hover: #0f1419 !important;
+  --nav-active: #0f1419 !important;
+  --border: #eff3f4 !important;
+  --text: #0f1419 !important;
+  --text-muted: #536471 !important;
+  --text-light: #536471 !important;
+  --hover-surface: rgba(0, 0, 0, 0.025) !important;
+}
+html[data-subx-shell][data-theme="dark"] {
+  --bg: #000000 !important;
+  --surface: #0f0f12 !important;
+  --card: #0f0f12 !important;
+  --nav-bg: #000000 !important;
+  --nav-text: #e7e9ea !important;
+  --nav-hover: #e7e9ea !important;
+  --nav-active: #e7e9ea !important;
+  --border: #2f3336 !important;
+  --text: #e7e9ea !important;
+  --text-muted: #8b98a5 !important;
+  --text-light: #8b98a5 !important;
+  --hover-surface: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Room CSS still uses light-on-dark rail ink (#f0f4f7, #b8c5cf). Force readable tokens. */
+html[data-subx-shell] .right-panel,
+html[data-subx-shell] .right-panel-body,
+html[data-subx-shell] .right-panel-title,
+html[data-subx-shell] .news-item,
+html[data-subx-shell] .news-item-porch,
+html[data-subx-shell] .news-item-ours,
+html[data-subx-shell] .news-item-headline,
+html[data-subx-shell] .our-articles,
+html[data-subx-shell] .our-articles a {
+  color: var(--text) !important;
+}
+html[data-subx-shell] .news-item-snippet,
+html[data-subx-shell] .news-item-meta,
+html[data-subx-shell] .our-articles-meta,
+html[data-subx-shell] .right-panel-kicker,
+html[data-subx-shell] .right-panel-footer,
+html[data-subx-shell] .right-panel-footer p,
+html[data-subx-shell] .porch-tally {
+  color: var(--text-muted) !important;
+}
+html[data-subx-shell] .news-item-headline a,
+html[data-subx-shell] .news-item-snippet a,
+html[data-subx-shell] .news-item-porch a {
+  color: var(--accent-ink) !important;
+}
+html[data-subx-shell] .porch-btn {
+  border: 1px solid var(--border) !important;
+  background: var(--card) !important;
+  color: var(--text) !important;
+}
+html[data-subx-shell] .porch-btn:hover {
+  background: var(--hover-surface) !important;
+}
+html[data-subx-shell] .news-item-tag {
+  color: var(--accent-ink) !important;
+}
+
+/* CDO visual polish (2026-12-01): cat icon, Following clip, light avatars,
+   Reports icon, post-header spacing, preview banner. */
+
+/* 1. Mobile Dark Mode: no white square behind the SubX cat mark.
+   factory.js injects .subx-cat-link{background:#fff;color:#111} at max-width 900px. */
+@media (max-width: 900px) {
+  html[data-subx-shell][data-theme="dark"] .subx-cat-link {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #e7e9ea !important;
+    box-shadow: none !important;
+  }
+  html[data-subx-shell][data-theme="dark"] .subx-cat-link span {
+    background-color: currentColor !important;
+    filter: none;
+  }
+}
+
+/* 2. Mobile feed tab bar: hide the SOON badge so Following stays centered. */
+@media (max-width: 480px) {
+  html[data-subx-shell] #page-thoughts > .thoughts-tabs .tab-soon {
+    display: none !important;
+  }
+  html[data-subx-shell] #page-thoughts > .thoughts-tabs .thoughts-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 0.15rem;
+    font-size: var(--font-size-control, 0.9375rem);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: visible;
+  }
+  html[data-subx-shell] #page-thoughts > .thoughts-tabs {
+    align-items: stretch;
+    overflow: visible;
+  }
+}
+
+/* 3. Avatars: Light Mode crisp fill on white; Dark Mode dark fill + light ink
+   (beats inline style="background:#fff" so post initials stay visible). */
+html[data-subx-shell]:not([data-theme="dark"]) .post-avatar,
+html[data-subx-shell][data-theme="light"] .post-avatar,
+html[data-subx-shell]:not([data-theme="dark"]) .thoughts-compose-avatar,
+html[data-subx-shell][data-theme="light"] .thoughts-compose-avatar {
+  background-color: #eff3f4 !important;
+  color: #0f1419 !important;
+  border: 1px solid #cfd9de;
+  box-sizing: border-box;
+}
+html[data-subx-shell][data-theme="dark"] .post-avatar,
+html[data-subx-shell][data-theme="dark"] .thoughts-compose-avatar {
+  background-color: #2f3336 !important;
+  color: #e7e9ea !important;
+  border: 1px solid #3e4346;
+  box-sizing: border-box;
+}
+
+/* 4. Left-nav Reports icon: factory.js injects #nav-reports without an SVG.
+   Add a matching 17px flag mark when the button has no child icon. */
+html[data-subx-shell] #nav-reports {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  box-shadow: none;
+}
+html[data-subx-shell] #nav-reports:not(:has(svg))::before {
+  content: "";
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  opacity: 0.75;
+  background-color: currentColor;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z'/%3E%3Cline x1='4' y1='22' x2='4' y2='15'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z'/%3E%3Cline x1='4' y1='22' x2='4' y2='15'/%3E%3C/svg%3E");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  mask-mode: alpha;
+}
+html[data-subx-shell] #nav-reports:hover:not(:has(svg))::before,
+html[data-subx-shell] #nav-reports.active:not(:has(svg))::before {
+  opacity: 1;
+}
+
+/* 5. Post-header spacing: author name, handle, and timestamp never touch. */
+html[data-subx-shell] .post-meta,
+html[data-subx-shell] .post-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+/* 6. Preview banner / top chrome. --subx-preview-banner-h is a CSS fallback
+   for the beta/kill bar alone (1-line ~36.5px; wraps below 520px or when a
+   room adds a second honesty line). --subx-top-chrome-h is the offset used by
+   the sticky left nav, right rail, and center headers: it starts equal to the
+   banner token, grows when a room also has a full-width fixed bar under the
+   banner (popechat .onetap-listen), and is replaced by a measured pixel value
+   from factory-md.js (syncTopChrome) so zoom and wrap stay exact. The banner
+   stays position:fixed (set in room styles.css) because body is a horizontal
+   flex row at desktop; putting the bar in normal flow would turn it into a
+   column. */
+html[data-subx-shell] {
+  --subx-preview-banner-h: 0px;
+  --subx-top-chrome-h: var(--subx-preview-banner-h);
+}
+html[data-subx-shell]:has(.preview-banner:not([hidden])) {
+  --subx-preview-banner-h: 2.6rem;
+}
+@media (max-width: 520px) {
+  html[data-subx-shell]:has(.preview-banner:not([hidden])) {
+    --subx-preview-banner-h: 4rem;
+  }
+}
+html[data-subx-shell]:has(.preview-banner:not([hidden]) .honesty-line) {
+  --subx-preview-banner-h: 4.2rem;
+}
+@media (max-width: 520px) {
+  html[data-subx-shell]:has(.preview-banner:not([hidden]) .honesty-line) {
+    --subx-preview-banner-h: 6.4rem;
+  }
+}
+html[data-subx-shell]:has(.onetap-listen:not([hidden])) {
+  --subx-top-chrome-h: calc(var(--subx-preview-banner-h) + 3.4rem);
+}
+html[data-subx-shell] .preview-banner {
+  padding: 0.55rem 1.25rem;
+  line-height: 1.4;
+  overflow: visible;
+  box-sizing: border-box;
+  font-size: 0.8rem;
+}
+html[data-subx-shell]:has(.preview-banner:not([hidden])) body,
+html[data-subx-shell]:has(.onetap-listen:not([hidden])) body,
+html[data-subx-shell]:has(#kill-banner:not([hidden])) body {
+  padding-top: var(--subx-top-chrome-h);
+}
+html[data-subx-shell]:has(.preview-banner:not([hidden])) .sidebar,
+html[data-subx-shell]:has(.onetap-listen:not([hidden])) .sidebar,
+html[data-subx-shell]:has(#kill-banner:not([hidden])) .sidebar,
+html[data-subx-shell]:has(.preview-banner:not([hidden])) .thoughts-tabs,
+html[data-subx-shell]:has(.onetap-listen:not([hidden])) .thoughts-tabs,
+html[data-subx-shell]:has(#kill-banner:not([hidden])) .thoughts-tabs,
+html[data-subx-shell]:has(.preview-banner:not([hidden])) .notif-header,
+html[data-subx-shell]:has(.onetap-listen:not([hidden])) .notif-header,
+html[data-subx-shell]:has(#kill-banner:not([hidden])) .notif-header,
+html[data-subx-shell]:has(.preview-banner:not([hidden])) .view-back,
+html[data-subx-shell]:has(.onetap-listen:not([hidden])) .view-back,
+html[data-subx-shell]:has(#kill-banner:not([hidden])) .view-back {
+  top: var(--subx-top-chrome-h);
+}
+html[data-subx-shell]:has(.preview-banner:not([hidden])) .hamburger,
+html[data-subx-shell]:has(.onetap-listen:not([hidden])) .hamburger,
+html[data-subx-shell]:has(#kill-banner:not([hidden])) .hamburger {
+  top: calc(0.7rem + var(--subx-top-chrome-h));
+}
+
+/* Wave 2 design audit (2026-12-01).
+   A. Accent split. --accent stays the room's vivid brand hue for rules, bars,
+      rings and gradients. Text on light or dark canvases uses --accent-ink, and
+      filled controls use --subx-accent-fill with --subx-accent-on as their text.
+      Light ink caps OKLCH lightness at 0.50 (>= 4.5:1 on #FFFFFF), Lights Out ink
+      floors it at 0.70 (>= 4.5:1 on #000000). The fill keeps the brand hue but
+      moves out of the mid-lightness band (<= 0.50 with white text, or >= 0.72
+      with black text), so its label clears 4.5:1 too. test/accent_contrast.test.py
+      replays this math for every room accent. */
+@supports (color: oklch(from red l c h)) {
+  html[data-subx-shell] {
+    --subx-accent-ink-light: oklch(from var(--accent) min(l, 0.5) c h);
+    --subx-accent-ink-dark: oklch(from var(--accent) max(l, 0.7) c h);
+    --subx-accent-fill: oklch(from var(--accent) calc(clamp(0, (l - 0.62) * 100000, 1) * max(l, 0.72) + (1 - clamp(0, (l - 0.62) * 100000, 1)) * min(l, 0.5)) c h);
+    --subx-accent-on: oklch(from var(--accent) calc(1 - clamp(0, (l - 0.62) * 100000, 1)) 0 0);
+    --accent-ink: var(--subx-accent-ink-light) !important;
+    --accent-on: var(--subx-accent-on) !important;
+  }
+  html[data-subx-shell][data-theme="dark"] {
+    --accent-ink: var(--subx-accent-ink-dark) !important;
+  }
+}
+@supports not (color: oklch(from red l c h)) {
+  html[data-subx-shell] {
+    --subx-accent-fill: var(--accent);
+    --subx-accent-on: #ffffff;
+    --accent-ink: color-mix(in srgb, var(--accent) 55%, #000000) !important;
+    --accent-on: #ffffff !important;
+  }
+  html[data-subx-shell][data-theme="dark"] {
+    --subx-accent-fill: color-mix(in srgb, var(--accent) 55%, #000000);
+    --accent-ink: color-mix(in srgb, var(--accent) 55%, #ffffff) !important;
+  }
+}
+
+/* Accent as text: every room-template rule that painted text with raw --accent. */
+html[data-subx-shell] .nav-soon,
+html[data-subx-shell] .page-kicker,
+html[data-subx-shell] .right-panel-kicker,
+html[data-subx-shell] .legal-kicker,
+html[data-subx-shell] .thoughts-toolbar-btn:hover,
+html[data-subx-shell] .compose-poll-add,
+html[data-subx-shell] .post-action:hover,
+html[data-subx-shell] .post-action.liked,
+html[data-subx-shell] .view-back,
+html[data-subx-shell] .ghost-btn:hover,
+html[data-subx-shell] .conv-modal-tab.active,
+html[data-subx-shell] .conv-modal-err,
+html[data-subx-shell] .news-page-list .porch-btn:hover,
+html[data-subx-shell] .news-page-list .porch-btn-picked,
+html[data-subx-shell] .nav-nest-form-err,
+html[data-subx-shell] .nest-chrome-home,
+html[data-subx-shell] .name-prompt-err,
+html[data-subx-shell] .news-follow-btn,
+html[data-subx-shell] .subx-more-btn,
+html[data-subx-shell] .post-text a,
+html[data-subx-shell] .subx-md-p a,
+html[data-subx-shell] .subx-md-lead a,
+html[data-subx-shell] .subx-md-ul a {
+  color: var(--accent-ink) !important;
+}
+html[data-subx-shell] .subx-more-btn:focus,
+html[data-subx-shell] .subx-more-btn:focus-visible {
+  outline-color: var(--accent-ink);
+}
+
+/* Accent as fill: label color follows the fill, never a fixed #fff or #111. */
+html[data-subx-shell] .nav-badge,
+html[data-subx-shell] .sidebar-post-btn,
+html[data-subx-shell] .sidebar-auth-btn.primary,
+html[data-subx-shell] .sidebar-auth-btn:hover,
+html[data-subx-shell] .thoughts-post-btn,
+html[data-subx-shell] .accent-btn,
+html[data-subx-shell] .chat-send-btn,
+html[data-subx-shell] .conv-modal-submit,
+html[data-subx-shell] .rail-overlay-cta,
+html[data-subx-shell] .stories-add-badge,
+html[data-subx-shell] .stories-composer-post,
+html[data-subx-shell] .nav-nest-save,
+html[data-subx-shell] .post-featured-pill,
+html[data-subx-shell] .thread-unread,
+html[data-subx-shell] .news-follow-btn.is-following {
+  background: var(--subx-accent-fill, var(--accent)) !important;
+  background-color: var(--subx-accent-fill, var(--accent)) !important;
+  color: var(--subx-accent-on, #111111) !important;
+}
+html[data-subx-shell] .sidebar-post-btn:hover,
+html[data-subx-shell] .thoughts-post-btn:hover,
+html[data-subx-shell] .accent-btn:hover,
+html[data-subx-shell] .chat-send-btn:hover,
+html[data-subx-shell] .conv-modal-submit:hover,
+html[data-subx-shell] .nav-nest-save:hover,
+html[data-subx-shell] .rail-overlay-cta:hover {
+  background: var(--subx-accent-fill, var(--accent)) !important;
+  color: var(--subx-accent-on, #111111) !important;
+  box-shadow: inset 0 0 0 999px rgba(0, 0, 0, 0.08);
+}
+
+/* B. Desktop geometry. 1101 to 1439px: the 3 columns use the full viewport
+   (no dead side gutter on laptops). 1440px and wider: the 1280px shell is centered
+   (80/240, 320/720, 1040/320 at 1440). */
+@media (min-width: 1101px) and (max-width: 1439.98px) {
+  html[data-subx-shell] body {
+    max-width: none;
+    margin: 0;
+    margin-inline: 0;
+  }
+  /* Wave 4: the full-width shell puts the left rail flush against the window edge, so the room
+     name and the nest links ("buffetchat", "Vegas") lost their first letter when anything pushed
+     the rail a few pixels past it. The rail keeps its 240px but sizes its padding inside it and
+     starts its content on an explicit inset (never less than a notch's safe area). */
+  html[data-subx-shell] .sidebar {
+    box-sizing: border-box;
+    padding-left: max(0.5rem, env(safe-area-inset-left, 0px));
+  }
+  html[data-subx-shell] .sidebar-brand {
+    box-sizing: border-box;
+    min-width: 0;
+    padding-left: 1.125rem;
+  }
+}
+
+/* Center-column overlays (Explore, Profile, Notifications, Chat) are fixed boxes.
+   Pin them to the .main column edges so they never cover .sidebar or .right-panel. */
+@media (min-width: 1101px) {
+  html[data-subx-shell] .profile-overlay,
+  html[data-subx-shell] .chat-overlay,
+  html[data-subx-shell] .notif-overlay,
+  html[data-subx-shell] .explore-overlay,
+  html[data-subx-shell] body.nav-collapsed .profile-overlay,
+  html[data-subx-shell] body.nav-collapsed .chat-overlay,
+  html[data-subx-shell] body.nav-collapsed .notif-overlay,
+  html[data-subx-shell] body.nav-collapsed .explore-overlay,
+  html[data-subx-shell] body.right-collapsed .profile-overlay,
+  html[data-subx-shell] body.right-collapsed .chat-overlay,
+  html[data-subx-shell] body.right-collapsed .notif-overlay,
+  html[data-subx-shell] body.right-collapsed .explore-overlay {
+    left: 240px;
+    right: 320px;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+}
+@media (min-width: 1440px) {
+  html[data-subx-shell] .profile-overlay,
+  html[data-subx-shell] .chat-overlay,
+  html[data-subx-shell] .notif-overlay,
+  html[data-subx-shell] .explore-overlay,
+  html[data-subx-shell] body.nav-collapsed .profile-overlay,
+  html[data-subx-shell] body.nav-collapsed .chat-overlay,
+  html[data-subx-shell] body.nav-collapsed .notif-overlay,
+  html[data-subx-shell] body.nav-collapsed .explore-overlay,
+  html[data-subx-shell] body.right-collapsed .profile-overlay,
+  html[data-subx-shell] body.right-collapsed .chat-overlay,
+  html[data-subx-shell] body.right-collapsed .notif-overlay,
+  html[data-subx-shell] body.right-collapsed .explore-overlay {
+    left: calc(50% - 400px);
+    right: calc(50% - 320px);
+  }
+}
+html[data-subx-shell] .main,
+html[data-subx-shell] #explore-view,
+html[data-subx-shell] .explore-overlay,
+html[data-subx-shell] .explore-pane {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+/* clip, not hidden, on .main: hidden would make .main a scroll container and
+   break the sticky feed tabs. */
+html[data-subx-shell] .main {
+  overflow-x: clip;
+}
+html[data-subx-shell] #explore-view,
+html[data-subx-shell] .explore-pane {
+  overflow-x: hidden;
+}
+html[data-subx-shell] .explore-pane.active {
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+}
+html[data-subx-shell] .explore-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* C. Room title: the mark sits on its own row and the name gets the full rail
+   width, so even an 18-letter name never clips at the rail edge. */
+html[data-subx-shell] .sidebar-brand {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+html[data-subx-shell] .sidebar-brand .brand-title {
+  flex: 0 0 100%;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 1.25rem;
+  letter-spacing: 0;
+  line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* Wave 3 WCAG 2.2 AA and type scale (2026-12-01).
+   A. Type tokens in rem (root stays 100% = 16px), so a reader who raises the browser
+      font size gets bigger posts as well as bigger chrome (SC 1.4.4). Nothing under 13px. */
+html[data-subx-shell] {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  --font-size-body: 1rem;
+  --line-height-body: 1.5;
+  --font-size-nav: 1.1875rem;
+  --font-size-nest: 0.9375rem;
+  --font-size-name: 1rem;
+  --font-size-meta: 0.875rem;
+  --font-size-action: 0.875rem;
+  --font-size-rail-title: 1.25rem;
+  --font-size-rail-head: 1rem;
+  --font-size-rail: 0.9375rem;
+  --font-size-rail-meta: 0.875rem;
+  --font-size-control: 0.9375rem;
+  --font-size-label: 0.8125rem;
+}
+html[data-subx-shell] body,
+html[data-subx-shell] .post-text,
+html[data-subx-shell] .post-text p,
+html[data-subx-shell] .subx-md-p,
+html[data-subx-shell] .subx-md-lead,
+html[data-subx-shell] .subx-md-ul,
+html[data-subx-shell] .subx-md-rest,
+html[data-subx-shell] .thoughts-compose-input,
+html[data-subx-shell] .chat-compose-input,
+html[data-subx-shell] .explore-card,
+html[data-subx-shell] .page-body,
+html[data-subx-shell] .legal-body {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+html[data-subx-shell] .subx-md-title { font-size: 1.1875rem; }
+html[data-subx-shell] .subx-md-sub { font-size: 1.0625rem; }
+html[data-subx-shell] .subx-md-kicker,
+html[data-subx-shell] .subx-md-whomark,
+html[data-subx-shell] .subx-credit-drawer,
+html[data-subx-shell] .subx-credit-body .subx-md-sub,
+html[data-subx-shell] .subx-credit-body .subx-md-p,
+html[data-subx-shell] .subx-credit-body .subx-md-ul,
+html[data-subx-shell] .subx-credit-body a {
+  font-size: var(--font-size-meta);
+  line-height: 1.5;
+}
+html[data-subx-shell] .sidebar a.nav-social-link:not(.nav-nest-child):not([data-nest]) {
+  font-size: var(--font-size-nav);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  min-width: 0;
+}
+html[data-subx-shell] .nav-nest-child,
+html[data-subx-shell] .sidebar a.nav-social-link.nav-nest-child,
+html[data-subx-shell] .sidebar a.nav-social-link[data-nest],
+html[data-subx-shell] .nest-chip {
+  font-size: var(--font-size-nest);
+  line-height: 1.4;
+}
+html[data-subx-shell] .post-name,
+html[data-subx-shell] .profile-name,
+html[data-subx-shell] .thread-name {
+  font-size: var(--font-size-name);
+}
+html[data-subx-shell] .post-handle,
+html[data-subx-shell] .post-time,
+html[data-subx-shell] .post-dot,
+html[data-subx-shell] .post-meta,
+html[data-subx-shell] .our-articles-meta,
+html[data-subx-shell] .news-item-meta,
+html[data-subx-shell] .porch-tally,
+html[data-subx-shell] .right-panel-footer,
+html[data-subx-shell] .right-panel-footer p,
+html[data-subx-shell] .right-panel-footer a,
+html[data-subx-shell] .brand-sub,
+html[data-subx-shell] .preview-banner,
+html[data-subx-shell] .whomark,
+html[data-subx-shell] .post-whomark,
+html[data-subx-shell] .subx-whomark-line,
+html[data-subx-shell] .compose-count,
+html[data-subx-shell] .thoughts-compose-count,
+html[data-subx-shell] .explore-card-meta,
+html[data-subx-shell] .profile-handle,
+html[data-subx-shell] .profile-bio,
+html[data-subx-shell] .legal-footer,
+html[data-subx-shell] .legal-footer a,
+html[data-subx-shell] .nest-chrome-home {
+  font-size: var(--font-size-meta);
+}
+html[data-subx-shell] .post-action,
+html[data-subx-shell] .post-action span,
+html[data-subx-shell] .thoughts-toolbar-btn,
+html[data-subx-shell] .porch-btn,
+html[data-subx-shell] .subx-theme-toggle button,
+html[data-subx-shell] .subx-more-btn,
+html[data-subx-shell] .ghost-btn {
+  font-size: var(--font-size-action);
+}
+html[data-subx-shell] .upset-fork-sort button,
+html[data-subx-shell] .upset-impact-label,
+html[data-subx-shell] .upset-impact-count {
+  font-size: var(--font-size-action);
+}
+html[data-subx-shell] .thoughts-toolbar .thoughts-toolbar-btn {
+  font-size: var(--font-size-action) !important;
+}
+html[data-subx-shell] .right-panel-title,
+html[data-subx-shell] .right-panel h1,
+html[data-subx-shell] .right-panel h2.right-panel-title {
+  font-size: var(--font-size-rail-title);
+}
+html[data-subx-shell] .news-item-headline,
+html[data-subx-shell] .news-item-headline a,
+html[data-subx-shell] .our-articles-title,
+html[data-subx-shell] .rail-headline {
+  font-size: var(--font-size-rail-head);
+  line-height: 1.35;
+}
+html[data-subx-shell] .news-item-snippet,
+html[data-subx-shell] .right-panel p,
+html[data-subx-shell] .right-panel li,
+html[data-subx-shell] .porch-prompt,
+html[data-subx-shell] .rail-text {
+  font-size: var(--font-size-rail);
+  line-height: 1.45;
+}
+html[data-subx-shell] .thoughts-tab,
+html[data-subx-shell] .sidebar-auth-btn,
+html[data-subx-shell] .explore-search-input,
+html[data-subx-shell] .chat-search-input,
+html[data-subx-shell] .conv-modal-tab,
+html[data-subx-shell] .conv-modal-submit,
+html[data-subx-shell] .conv-modal-note,
+html[data-subx-shell] .conv-modal-field input,
+html[data-subx-shell] .conv-modal-field label,
+html[data-subx-shell] .conv-google-btn,
+html[data-subx-shell] .conv-guest-btn,
+html[data-subx-shell] .explore-tab,
+html[data-subx-shell] .right-panel-tab,
+html[data-subx-shell] .onetap-btn,
+html[data-subx-shell] .news-follow-btn,
+html[data-subx-shell] .stories-add-label,
+html[data-subx-shell] .story-name,
+html[data-subx-shell] button[class*="pill"],
+html[data-subx-shell] a[class*="pill"] {
+  font-size: var(--font-size-control);
+}
+html[data-subx-shell] .sidebar-post-btn,
+html[data-subx-shell] .thoughts-post-btn {
+  font-size: var(--font-size-body);
+}
+html[data-subx-shell] .nav-soon,
+html[data-subx-shell] .tab-soon,
+html[data-subx-shell] .nav-nests-label,
+html[data-subx-shell] .nav-nests-label span,
+html[data-subx-shell] .news-item-tag,
+html[data-subx-shell] .right-panel-kicker,
+html[data-subx-shell] .page-kicker,
+html[data-subx-shell] .legal-kicker,
+html[data-subx-shell] .post-steward-pill,
+html[data-subx-shell] .post-featured-pill,
+html[data-subx-shell] .post-badge,
+html[data-subx-shell] .nav-badge,
+html[data-subx-shell] .nav-legal,
+html[data-subx-shell] .nav-legal a,
+html[data-subx-shell] .nav-legal span,
+html[data-subx-shell] .whomark-label,
+html[data-subx-shell] .subx-wm-label,
+html[data-subx-shell] .stories-add-badge,
+html[data-subx-shell] .thread-unread,
+html[data-subx-shell] .explore-card-tag,
+html[data-subx-shell] .onetap-listen-label,
+html[data-subx-shell] .conv-modal-check,
+html[data-subx-shell] .conv-modal-check a,
+html[data-subx-shell] .conv-modal-divider,
+html[data-subx-shell] .conv-modal-note a,
+html[data-subx-shell] .nav-nest-group,
+html[data-subx-shell] .story-streamer-label,
+html[data-subx-shell] .city-gate-kicker,
+html[data-subx-shell] .city-field span,
+html[data-subx-shell] .rail-overlay-kicker,
+html[data-subx-shell] .upset-leaderboard-kicker,
+html[data-subx-shell] .upset-fork-sort-label,
+html[data-subx-shell] .wm-label,
+html[data-subx-shell] [class*="kicker"],
+html[data-subx-shell] .hx-credit,
+html[data-subx-shell] .hx-credit a,
+html[data-subx-shell] .hx-credit span {
+  font-size: var(--font-size-label);
+  line-height: 1.4;
+}
+
+/* B. Contrast tokens (SC 1.4.3 text 4.5:1, SC 1.4.11 controls 3:1). */
+html[data-subx-shell] {
+  --border-input: #71767b;
+  --focus-ring: #0f1419;
+  --avatar-fill: #eff3f4;
+  --avatar-ink: #0f1419;
+  /* rooms.json sitePatch.theme accentLight / accentDark / accentFill / accentOn reach the page as
+     --accentLight ... (factory.js writes every site.json theme key as a custom property). They are
+     checked offline (test/wcag_aa.test.py); the Wave 2 OKLCH math stays the fallback. */
+  --subx-fill-aa: var(--accentFill, var(--subx-accent-fill, var(--accent)));
+  --subx-on-aa: var(--accentOn, var(--subx-accent-on, #0f1419));
+  --accent-ink: var(--accentLight, var(--subx-accent-ink-light, var(--accent-light, var(--accent)))) !important;
+  --accent-on: var(--subx-on-aa) !important;
+}
+html[data-subx-shell][data-theme="dark"] {
+  --border-input: #8b98a5;
+  --focus-ring: #e7e9ea;
+  --avatar-fill: #2f3336;
+  --avatar-ink: #e7e9ea;
+  --accent-ink: var(--accentDark, var(--subx-accent-ink-dark, var(--accent-dark, var(--accent)))) !important;
+}
+html[data-subx-shell] .nav-badge,
+html[data-subx-shell] .sidebar-post-btn,
+html[data-subx-shell] .sidebar-auth-btn.primary,
+html[data-subx-shell] .sidebar-auth-btn:hover,
+html[data-subx-shell] .thoughts-post-btn,
+html[data-subx-shell] .accent-btn,
+html[data-subx-shell] .chat-send-btn,
+html[data-subx-shell] .conv-modal-submit,
+html[data-subx-shell] .rail-overlay-cta,
+html[data-subx-shell] .stories-add-badge,
+html[data-subx-shell] .stories-composer-post,
+html[data-subx-shell] .nav-nest-save,
+html[data-subx-shell] .post-featured-pill,
+html[data-subx-shell] .thread-unread,
+html[data-subx-shell] .news-follow-btn.is-following,
+html[data-subx-shell] .sidebar-post-btn:hover,
+html[data-subx-shell] .thoughts-post-btn:hover,
+html[data-subx-shell] .accent-btn:hover,
+html[data-subx-shell] .chat-send-btn:hover,
+html[data-subx-shell] .conv-modal-submit:hover,
+html[data-subx-shell] .nav-nest-save:hover,
+html[data-subx-shell] .rail-overlay-cta:hover {
+  background-color: var(--subx-fill-aa) !important;
+  color: var(--subx-on-aa) !important;
+}
+html[data-subx-shell] #thoughts-compose-input,
+html[data-subx-shell] #chat-search-input,
+html[data-subx-shell] #explore-search-input,
+html[data-subx-shell] #chat-compose-input {
+  border: 1px solid var(--border-input) !important;
+  border-radius: 12px;
+  padding: 0.5rem 0.75rem;
+  box-sizing: border-box;
+}
+html[data-subx-shell] .post-avatar,
+html[data-subx-shell] .thoughts-compose-avatar {
+  font-size: var(--font-size-label) !important;
+  background: var(--avatar-fill) !important;
+  background-color: var(--avatar-fill) !important;
+  color: var(--avatar-ink) !important;
+}
+html[data-subx-shell] .news-item-snippet,
+html[data-subx-shell] .news-item-meta,
+html[data-subx-shell] .city-gate-prompt,
+html[data-subx-shell] .upset-leaderboard-empty,
+html[data-subx-shell] .story-streamer-x,
+html[data-subx-shell] .post-handle,
+html[data-subx-shell] .post-time,
+html[data-subx-shell] .subx-md-kicker,
+html[data-subx-shell] .subx-md-whomark,
+html[data-subx-shell] .subx-credit-drawer,
+html[data-subx-shell] .subx-credit-summary,
+html[data-subx-shell] .subx-credit-body .subx-md-p,
+html[data-subx-shell] .subx-credit-body a,
+html[data-subx-shell] .nav-social-link,
+html[data-subx-shell] .post-steward-pill,
+html[data-subx-shell] .post-action,
+html[data-subx-shell] .thoughts-compose-input::placeholder,
+html[data-subx-shell] .explore-search-input::placeholder,
+html[data-subx-shell] .chat-search-input::placeholder {
+  color: var(--text-muted);
+}
+html[data-subx-shell] .nav-social-link.active,
+html[data-subx-shell] .thoughts-tab.active,
+html[data-subx-shell] .news-item-tag,
+html[data-subx-shell] .thoughts-toolbar-btn,
+html[data-subx-shell] .tab-soon,
+html[data-subx-shell] .onetap-listen-label,
+html[data-subx-shell] .story-streamer-label,
+html[data-subx-shell] .city-gate-kicker,
+html[data-subx-shell] .rail-overlay-kicker,
+html[data-subx-shell] .upset-leaderboard-kicker,
+html[data-subx-shell] .explore-card-tag {
+  color: var(--accent-ink) !important;
+}
+html[data-subx-shell] .thoughts-tab:not(.active),
+html[data-subx-shell] .brand-sub,
+html[data-subx-shell] .nav-legal,
+html[data-subx-shell] .nav-legal a,
+html[data-subx-shell] .nav-legal span {
+  color: var(--text-muted) !important;
+}
+html[data-subx-shell] .onetap-btn {
+  background: var(--avatar-fill) !important;
+  color: var(--avatar-ink) !important;
+}
+
+/* C. Focus visible (SC 2.4.7), skip link (SC 2.4.1), targets (SC 2.5.8), keyboard (SC 2.1.1). */
+html[data-subx-shell] :where(a, button, input, textarea, select, summary, [role="tab"], [role="link"], [tabindex]):focus-visible,
+html[data-subx-shell] .nav-nest-add:focus-visible,
+html[data-subx-shell] .onetap-btn:focus-visible,
+html[data-subx-shell] .subx-theme-toggle button:focus-visible {
+  outline: 2px solid var(--focus-ring) !important;
+  outline-offset: 2px;
+}
+html[data-subx-shell] main:focus,
+html[data-subx-shell] #main:focus {
+  outline: none;
+}
+html[data-subx-shell] .skip-link {
+  position: absolute;
+  left: 8px;
+  top: -64px;
+  z-index: 2147483001;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: var(--focus-ring);
+  color: var(--bg, #ffffff);
+  font-size: var(--font-size-control);
+  font-weight: 700;
+  text-decoration: none;
+}
+html[data-subx-shell] .skip-link:focus {
+  top: 8px;
+}
+html[data-subx-shell] header.subx-brand-header {
+  display: contents;
+}
+html[data-subx-shell] .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+html[data-subx-shell] .post-action,
+html[data-subx-shell] .nav-legal a,
+html[data-subx-shell] .right-panel-tab,
+html[data-subx-shell] .porch-btn,
+html[data-subx-shell] .thoughts-toolbar-btn,
+html[data-subx-shell] .subx-theme-toggle button,
+html[data-subx-shell] .nav-nest-add,
+html[data-subx-shell] .subx-more-btn,
+html[data-subx-shell] .legal-footer a,
+html[data-subx-shell] .right-panel-footer a,
+html[data-subx-shell] .sidebar-search-btn,
+html[data-subx-shell] .conv-modal-close {
+  min-height: 24px;
+  min-width: 24px;
+}
+html[data-subx-shell] .nav-legal a,
+html[data-subx-shell] .legal-footer a,
+html[data-subx-shell] .right-panel-footer a,
+html[data-subx-shell] .story-streamer-link,
+html[data-subx-shell] .news-item-story,
+html[data-subx-shell] .nest-chrome-home {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 24px;
+}
+html[data-subx-shell] .our-articles li > a,
+html[data-subx-shell] .news-item-headline a {
+  min-height: 24px;
+}
+html[data-subx-shell] .nav-nest-add,
+html[data-subx-shell] .thoughts-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+html[data-subx-shell] .conv-modal-check input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+@media (pointer: coarse) {
+  html[data-subx-shell] .post-action,
+  html[data-subx-shell] .thoughts-tab,
+  html[data-subx-shell] .sidebar-post-btn,
+  html[data-subx-shell] .thoughts-post-btn,
+  html[data-subx-shell] .sidebar-auth-btn,
+  html[data-subx-shell] .subx-theme-toggle button,
+  html[data-subx-shell] .hamburger {
+    min-height: 44px;
+  }
+}
+html[data-subx-shell] .post-name {
+  cursor: auto;
+}
+html[data-subx-shell] .post-name-link {
+  cursor: pointer;
+}
+
+/* D. Layout guard: the 19px nav and 16px body never clip in the 240px rail or overflow. */
+html[data-subx-shell] .sidebar nav,
+html[data-subx-shell] .sidebar ul,
+html[data-subx-shell] .sidebar li {
+  min-width: 0;
+  max-width: 100%;
+}
+html[data-subx-shell] .sidebar a.nav-social-link:not(.nav-nest-child):not([data-nest]) {
+  gap: 0.625rem;
+  padding-inline: 0.625rem;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+html[data-subx-shell] .sidebar a.nav-social-link .nav-soon {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0.0625rem 0.375rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+html[data-subx-shell] .sidebar a.nav-social-link:not(.nav-nest-child):not([data-nest]) svg {
+  flex: 0 0 auto;
+  width: 1.375rem;
+  height: 1.375rem;
+}
+html[data-subx-shell] .nav-legal {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+html[data-subx-shell] .post-meta {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+html[data-subx-shell] .post-actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 480px) {
+  /* 15px feed tabs on a phone: size each tab to its label so Following never touches For You. */
+  html[data-subx-shell] #page-thoughts > .thoughts-tabs .thoughts-tab {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: 0.375rem;
+  }
+}
+
+/* Wave 4 right rail (2026-12-02).
+   A. Bottom-anchored sticky. inset: auto in the 1101px block used to reset top, and the
+      older bottom: 0 !important kept the rail from ever sticking, so it scrolled away and the
+      column went blank. Now the rail is as tall as its content and sticks at
+      top = min(banner offset, viewport height - rail height): short rails stay pinned at the
+      top, tall rails scroll until their bottom edge meets the viewport (x.com behavior).
+      factory-discover.js sets --subx-rail-fit and data-subx-rail-sticky; without it the rail
+      stays pinned and scrolls inside itself. */
+html[data-subx-shell] {
+  --subx-rail-base: var(--subx-top-chrome-h, 0px);
+}
+html[data-subx-shell]:has(.preview-banner:not([hidden])),
+html[data-subx-shell]:has(.onetap-listen:not([hidden])),
+html[data-subx-shell]:has(#kill-banner:not([hidden])) {
+  --subx-rail-base: var(--subx-top-chrome-h);
+}
+@media (min-width: 1101px) {
+  html[data-subx-shell] .right-panel {
+    position: sticky;
+    top: min(var(--subx-rail-base, 0px), var(--subx-rail-fit, 100vh));
+    bottom: auto !important;
+    align-self: flex-start;
+    height: auto;
+    max-height: calc(100vh - var(--subx-rail-base, 0px));
+    overflow-y: auto;
+  }
+  html[data-subx-shell][data-subx-rail-sticky] .right-panel {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* A2. Room Brief intro card (factory.js appends #rail-overlay to .right-panel for ~7s on the first
+   view of a session, rooms with rail.overlay.enabled: 311chat, 415chat, 808chat, samochat and
+   others). Room styles.css paints it as an absolute inset:0 scrim over the panel, which only
+   worked while the panel was a viewport-high fixed box. The rail is now a sticky box as tall as
+   its content, so the scrim covered More SubX rooms, Active in this room and the legal footer,
+   and the centered card landed on top of them. At the sticky widths the intro card is a plain
+   in-flow card at the top of the rail instead: no scrim, no overlap, same dismiss behavior. */
+@media (min-width: 1101px) {
+  html[data-subx-shell] .right-panel {
+    display: flex;
+    flex-direction: column;
+  }
+  html[data-subx-shell] .right-panel > .rail-overlay {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    order: -1;
+    flex: 0 0 auto;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 12px 0;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none;
+  }
+  html[data-subx-shell] .right-panel > .rail-overlay:focus,
+  html[data-subx-shell] .right-panel > .rail-overlay:focus-visible {
+    outline: none !important;
+  }
+  /* The card uses the same surface tokens as the discover cards, so Light is white and Lights Out
+     is black, and the kicker (accent ink, checked against these surfaces) is readable. Rooms whose
+     styles.css has no overlay rules (808chat) get the same card. */
+  html[data-subx-shell] .right-panel > .rail-overlay .rail-overlay-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 12px 16px 14px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: none;
+  }
+  html[data-subx-shell] .right-panel > .rail-overlay .rail-overlay-kicker {
+    margin: 0 0 4px;
+    font-size: 0.8125rem;
+  }
+  html[data-subx-shell] .right-panel > .rail-overlay .rail-overlay-headline {
+    margin: 0 0 12px;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text);
+  }
+  html[data-subx-shell] .right-panel > .rail-overlay .rail-overlay-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  html[data-subx-shell] .right-panel > .rail-overlay .rail-overlay-cta {
+    display: block;
+    box-sizing: border-box;
+    min-height: 32px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.8125rem;
+    font-weight: 650;
+    border-radius: 999px;
+    padding: 6px 14px;
+  }
+}
+
+/* B. Rail cards from factory-discover.js: More SubX rooms, Active in this room, legal footer.
+   Same tokens as the Room Brief cards, so Light and Lights Out both come from the shell. */
+html[data-subx-shell] .subx-disc {
+  display: block;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 0 0 0.5rem;
+}
+html[data-subx-shell] .subx-disc-card {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 8px 12px;
+  padding: 12px 16px 8px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+html[data-subx-shell] .subx-disc-card[hidden] {
+  display: none;
+}
+html[data-subx-shell] .subx-disc-title {
+  margin: 0 0 4px;
+  font-size: var(--font-size-rail-title);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--text);
+}
+html[data-subx-shell] .subx-disc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+html[data-subx-shell] .subx-disc-list li {
+  margin: 0;
+  padding: 0;
+  font-size: var(--font-size-rail);
+}
+html[data-subx-shell] .subx-disc-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0 -8px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color 120ms ease;
+}
+html[data-subx-shell] .subx-disc-link:hover {
+  background: var(--hover-surface);
+}
+html[data-subx-shell] .subx-disc-name {
+  font-size: var(--font-size-rail-head);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+html[data-subx-shell] .subx-disc-meta {
+  font-size: var(--font-size-meta);
+  line-height: 1.4;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+html[data-subx-shell] .subx-disc-all {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0 -8px;
+  padding: 0 8px;
+  border-radius: 12px;
+  font-size: var(--font-size-control);
+  color: var(--accent-ink, var(--accent));
+  text-decoration: none;
+}
+html[data-subx-shell] .subx-disc-all:hover {
+  background: var(--hover-surface);
+  text-decoration: underline;
+}
+html[data-subx-shell] .subx-disc-link:focus-visible,
+html[data-subx-shell] .subx-disc-all:focus-visible,
+html[data-subx-shell] .subx-disc-legal-link:focus-visible {
+  outline: 2px solid var(--accent-ink, var(--accent));
+  outline-offset: 2px;
+}
+html[data-subx-shell] .subx-disc-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+  padding: 4px 16px 20px;
+  font-size: var(--font-size-meta);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+html[data-subx-shell] .subx-disc-legal-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--text-muted);
+  text-decoration: underline;
+}
+html[data-subx-shell] .subx-disc-legal-link:hover {
+  color: var(--text);
+}
+@media (pointer: coarse) {
+  html[data-subx-shell] .subx-disc-legal-link {
+    min-height: 44px;
+    padding-inline: 4px;
+  }
+}
