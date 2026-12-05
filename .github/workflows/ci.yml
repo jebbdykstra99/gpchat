@@ -1,0 +1,15 @@
+name: ci
+# Thin caller of the shared static-room check in subx-factory.
+# Pinned to a factory SHA, not @main. No secrets. No paid services.
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions: { contents: read }
+jobs:
+  check:
+    uses: jebbdykstra99/subx-factory/.github/workflows/room-static-check.yml@4ca4946bc29fe5143588d283b9d35656c45c1c00
+    with:
+      expect_indexable: true
+      fail_on_stale: true
+      factory_ref: 4ca4946bc29fe5143588d283b9d35656c45c1c00
