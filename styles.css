@@ -302,9 +302,6 @@ body {
 html[data-theme="dark"] .watchlist-kicker {
   color: var(--accent-ink);
 }
-html[data-theme="dark"] {
-  --gold-ink: unset;
-}
 .watchlist-head h2 {
   font-size: 0.78rem;
   font-weight: 700;
