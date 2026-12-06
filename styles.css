@@ -13,6 +13,7 @@
   --accent:          #e10600;
   --accent-dark:     #b10500;
   --gold:          #d4af37;
+  --gold-ink:      #846d22;
   --delay:          #e10600;
   --teal:          #e10600;
   --silver:          #9a9aa3;
@@ -298,6 +299,9 @@ body {
   text-transform: uppercase;
   color: var(--accent);
 }
+html[data-theme="dark"] .watchlist-kicker {
+  color: var(--accent-ink);
+}
 .watchlist-head h2 {
   font-size: 0.78rem;
   font-weight: 700;
@@ -358,6 +362,9 @@ body {
   font-weight: 700;
   font-size: 0.82rem;
   letter-spacing: 0.02em;
+  color: var(--gold-ink, var(--gold, #d4af37));
+}
+html[data-theme="dark"] .watchlist-symbol {
   color: var(--gold, #d4af37);
 }
 .watchlist-label {
