@@ -1,0 +1,15 @@
+name: ci
+# Thin caller. The gate lives in subx-factory at this SHA, not in this repo.
+# No secrets. No paid services.
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions: { contents: read }
+jobs:
+  check:
+    uses: jebbdykstra99/subx-factory/.github/workflows/room-static-check.yml@5c3e55241924d072f25bc893cbb0113dc1cfd457
+    with:
+      expect_indexable: true
+      fail_on_stale: true
+      factory_ref: 5c3e55241924d072f25bc893cbb0113dc1cfd457

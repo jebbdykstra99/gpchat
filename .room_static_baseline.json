@@ -1,0 +1,100 @@
+{
+  "sourceCommit": "460fee16872b43f2b0cc09047afaf781205951fd",
+  "note": "Pre-existing findings. CI warns on these and fails on any new finding. noindex, pii, path, lock, budget, minAge, legal and stale cannot be listed here.",
+  "counts": {
+    "banner": 3,
+    "site.json": 3,
+    "sitemap": 15,
+    "stylesheet": 1
+  },
+  "findings": [
+    {
+      "code": "banner",
+      "msg": "articles/usgp-austin-2026-pre-race/index.html:12: leftover Preview copy"
+    },
+    {
+      "code": "banner",
+      "msg": "articles/usgp-austin-2026-pre-race/index.html:19: leftover Preview copy"
+    },
+    {
+      "code": "banner",
+      "msg": "articles/usgp-austin-2026-pre-race/index.html:6: leftover Preview copy"
+    },
+    {
+      "code": "site.json",
+      "msg": "$: missing required property features"
+    },
+    {
+      "code": "site.json",
+      "msg": "$: missing required property pixel"
+    },
+    {
+      "code": "site.json",
+      "msg": "$: missing required property redditCrosspost"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: classic.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: drivers.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: paddock.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: race-weekend.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: rookies.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: share/usgp-fp1.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: share/usgp-fp2.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: share/usgp-fp3.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: share/usgp-qualifying.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: share/usgp-race.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: strategy.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: teams.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: tech.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: watch.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: wdc.html"
+    },
+    {
+      "code": "stylesheet",
+      "msg": "index.html: external stylesheet https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Titillium+Web:wght@400;600;700&display=swap"
+    }
+  ]
+}
