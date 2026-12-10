@@ -5370,21 +5370,34 @@
     var h = document.getElementById('hamburger');
     if (h && innerWidth <= MOBILE_NAV_MQ) {
       var r = h.getBoundingClientRect();
-      document.body.appendChild(a);
+      var top = r.top;
+      // Sit below every fixed top banner (.preview-banner, #kill-banner) so none can cover the cat.
+      [].forEach.call(document.querySelectorAll('.preview-banner'), function (e) {
+        e = e.getBoundingClientRect();
+        if (e.top < 1 && e.bottom > top) top = e.bottom;
+      });
+      if (a.parentNode !== document.body) document.body.appendChild(a);
       a.style.position = 'fixed';
-      a.style.top = r.top + 'px';
+      a.style.top = top + 'px';
       a.style.left = r.right + 4 + 'px';
       a.style.zIndex = 600;
     } else if (a && ensureSubxCatMark.h) {
-      ensureSubxCatMark.h.appendChild(a);
+      if (a.parentNode !== ensureSubxCatMark.h || a.nextSibling) ensureSubxCatMark.h.appendChild(a);
       a.style.position = a.style.top = a.style.left = a.style.background = '';
     }
     if (!ensureSubxCatMark.w) {
       ensureSubxCatMark.w = 1;
-      addEventListener('resize', ensureSubxCatMark);
-      addEventListener('load', ensureSubxCatMark);
-      if (!document.getElementById('cat-sp')) { var s = document.createElement('style'); s.id = 'cat-sp'; s.textContent = '@media (max-width:900px){:root{--cat:7.05rem}.thoughts-tabs,.view-back,.notif-header,.story-streamer,.race-strip,.home-h1,.city-gate{padding-left:var(--cat)!important}.subx-cat-link{background:#fff;color:#111!important;img{filter:brightness(0)}}}'; document.head.appendChild(s); }
+      // Re-measure (rAF coalesced) when the layout changes so a fixed banner never covers the cat.
+      ensureSubxCatMark.f = function () { cancelAnimationFrame(ensureSubxCatMark.r); ensureSubxCatMark.r = requestAnimationFrame(ensureSubxCatMark); };
+      ['resize', 'load', 'orientationchange'].forEach(function (e) { addEventListener(e, ensureSubxCatMark.f); });
+      if (window.MutationObserver) {
+        new MutationObserver(ensureSubxCatMark.f).observe(document.body, { childList: true, attributes: true, attributeFilter: ['class', 'style'] });
+        new MutationObserver(ensureSubxCatMark.f).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
+      }
+      if (window.ResizeObserver) ensureSubxCatMark.o = new ResizeObserver(ensureSubxCatMark.f);
+      if (!document.getElementById('cat-sp')) { var s = document.createElement('style'); s.id = 'cat-sp'; s.textContent = '.subx-cat-link{position:relative;transition:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}@media (max-width:900px){:root{--cat:7.05rem}.thoughts-tabs,.view-back,.notif-header,.story-streamer,.race-strip,.home-h1,.city-gate{padding-left:var(--cat)!important}.subx-cat-link{background:#fff;color:#111!important}.subx-cat-link img{filter:brightness(0)}}'; document.head.appendChild(s); }
     }
+    if (ensureSubxCatMark.o) [document.documentElement, h].concat([].slice.call(document.querySelectorAll('.preview-banner'))).forEach(function (e) { if (e && !e._c) { e._c = 1; ensureSubxCatMark.o.observe(e); } });
   }
 
   function safeHttpUrl(raw) {
