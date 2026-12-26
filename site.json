@@ -957,5 +957,13 @@
         "reviewed": "2026-11-14"
       }
     ]
-  }
+  },
+  "features": {
+    "watchlist": true,
+    "following": true,
+    "notifs": true,
+    "topicFollow": true,
+    "sessionSeeds": true
+  },
+  "redditCrosspost": false
 }
