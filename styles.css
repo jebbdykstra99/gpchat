@@ -1711,3 +1711,51 @@ body.legal-page {
 .profile-tab-pane[hidden]{display:none!important;}
 .profile-counts .count-btn[hidden]{display:none!important;}
 @media (max-width:900px){.profile-avatar{width:80px;height:80px;font-size:1.35rem;border-width:3px;}.profile-header-row{margin-top:-40px;}}
+
+/* === gpchat sign-in / 18+ gate fixes (2026-12-28) ===
+   1. Mobile overflow: long URLs in posts did not wrap (master styles.css wraps .post-text),
+      which widened the layout viewport past the phone and pushed the fixed banner, footer
+      and the centered sign-in modal off the right edge. */
+.post,
+.post-body,
+.post-text {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+/* 2. 18+ attest dialog reuses .name-prompt (injected at z-index 80), below the Join overlay
+      (z-index 9500). Keep it above the overlay and the preview banner. */
+body .name-prompt.age-attest { z-index: 9600; box-sizing: border-box; }
+.age-attest .name-prompt-card {
+  box-sizing: border-box;
+  width: min(22rem, 100%);
+  max-width: 100%;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+/* .name-prompt-card input { width: 100% } stretched the checkbox across the card and, with
+   flex-shrink: 0, pushed its label into a narrow column outside the card. */
+.age-attest .name-prompt-card input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 1.25rem;
+  margin: 0.1rem 0 0;
+  padding: 0;
+}
+.age-attest .conv-modal-check { margin: 0.4rem 0 0.6rem; }
+.age-attest .conv-modal-check span { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+.age-attest .name-prompt-card input[type="date"] { box-sizing: border-box; max-width: 100%; }
+.age-attest .name-prompt-actions { justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.age-attest .age-attest-signout {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0.4rem 0.25rem;
+}
+.age-attest .name-prompt-actions #age-attest-go { min-height: 44px; padding: 0.4rem 1rem; }

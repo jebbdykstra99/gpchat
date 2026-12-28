@@ -6452,6 +6452,7 @@
       // even when this read lands before the signup write.
       if (joinAttestedThisSignIn()) return finishJoinAttestedSignup(user);
       return promptAgeAttest().then(function (age) {
+        if (age === null) return false;   // member chose Sign out; nothing is written
         if (age >= 18) {
           return ref.set({ siteId: SITE_ID, ageAttested18: true, ageConfirmed: true,
             ageAttestedAt: firebase.firestore.FieldValue.serverTimestamp(),
@@ -6479,13 +6480,24 @@
         '<label for="age-attest-dob">Date of birth</label> <input type="date" id="age-attest-dob" autocomplete="bday" required>' +
         '<label class="conv-modal-check" for="age-attest-ok"><input type="checkbox" id="age-attest-ok"> <span>I am 18 or older and I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>' +
         '<div class="name-prompt-err" id="age-attest-err"></div>' +
-        '<div class="name-prompt-actions"><button type="button" id="age-attest-go" disabled>Continue</button></div></div>';
+        '<div class="name-prompt-actions"><button type="button" class="age-attest-signout" id="age-attest-signout">Sign out</button>' +
+        '<button type="button" id="age-attest-go" disabled>Continue</button></div></div>';
       ensurePreviewLiftCss();
+      var stale = document.getElementById('age-attest');
+      if (stale && stale.parentNode) stale.parentNode.removeChild(stale);
       document.body.appendChild(el);
       var dob = document.getElementById('age-attest-dob'), ok = document.getElementById('age-attest-ok');
       var go = document.getElementById('age-attest-go');
       function sync() { go.disabled = !(ageFromDob(dob.value) >= 0 && ok.checked); }
       dob.addEventListener('input', sync); ok.addEventListener('change', sync);
+      // Escape hatch: the gate blocks the account and the sidebar still shows "Sign in",
+      // so offer Sign out here. Resolves null, which runAgeAttestGate treats as "not confirmed".
+      document.getElementById('age-attest-signout').addEventListener('click', function () {
+        dob.value = '';
+        if (el.parentNode) el.parentNode.removeChild(el);
+        resolve(null);
+        signOut();
+      });
       go.addEventListener('click', function () {
         var age = ageFromDob(dob.value);
         dob.value = '';
@@ -8095,8 +8107,15 @@
         return api.handleRedirectResult();
       }).catch(function (e) { console.warn('redirect result', e); });
       fbAuth.onAuthStateChanged(function (user) {
-        if (user) runAgeAttestGate(user).then(function (ok) { if (ok) applyFbUser(user); });
-        else {
+        if (user) {
+          // Close the Join modal as soon as Firebase accepts the sign-in. The 18+ gate below
+          // holds applyFbUser (which also closes it) until the member confirms, so without this
+          // the modal stayed open on top of the page after a successful sign-in.
+          closeAuth();
+          runAgeAttestGate(user).then(function (ok) { if (ok && fbAuth.currentUser === user) applyFbUser(user); });
+        } else {
+          var staleGate = document.getElementById('age-attest');
+          if (staleGate && staleGate.parentNode) staleGate.parentNode.removeChild(staleGate);
           stopPreviewLift();
           listenMemberNests(null);
           listenBlocks(null);
