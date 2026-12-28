@@ -11,18 +11,29 @@
   if (host._installed) return;
 
   var GOOGLE_REDIRECT_KEY = 'subx.googleRedirect';
-  function storageSet(store, key, val) {
-    try { store.setItem(key, val); } catch (e) {}
-  }
   function storageGet(store, key) {
     try { return store.getItem(key); } catch (e) { return null; }
   }
   function storageDel(store, key) {
     try { store.removeItem(key); } catch (e) {}
   }
+  function setAuthPendingAttr(on) {
+    try {
+      var root = typeof document !== 'undefined' && document && document.documentElement;
+      if (!root || typeof root.setAttribute !== 'function') return;
+      if (on) root.setAttribute('data-auth-pending', '1');
+      else root.removeAttribute('data-auth-pending');
+    } catch (e) {}
+  }
   function rememberGoogleRedirect() {
-    storageSet(sessionStorage, GOOGLE_REDIRECT_KEY, '1');
-    storageSet(localStorage, GOOGLE_REDIRECT_KEY, '1');
+    try {
+      sessionStorage.setItem(GOOGLE_REDIRECT_KEY, '1');
+      var ok = sessionStorage.getItem(GOOGLE_REDIRECT_KEY) === '1';
+      if (ok) setAuthPendingAttr(true);
+      return ok;
+    } catch (e) {
+      return false;
+    }
   }
   function peekGoogleRedirect() {
     return storageGet(sessionStorage, GOOGLE_REDIRECT_KEY) === '1' || storageGet(localStorage, GOOGLE_REDIRECT_KEY) === '1';
@@ -30,27 +41,41 @@
   function clearGoogleRedirect() {
     storageDel(sessionStorage, GOOGLE_REDIRECT_KEY);
     storageDel(localStorage, GOOGLE_REDIRECT_KEY);
+    setAuthPendingAttr(false);
   }
-  var POPUP_BLOCK_MS = 1800;
-  var POPUP_SOON_MS = 2000;
-  var GOOGLE_BLOCKED_MSG = 'Your browser blocked the Google popup.';
-  var popupWatch = null;
+  if (peekGoogleRedirect()) setAuthPendingAttr(true);
+  function currentAuthDomain() {
+    var fbAuth = host.fbAuth;
+    if (fbAuth && fbAuth.app && fbAuth.app.options && typeof fbAuth.app.options.authDomain === 'string') {
+      return fbAuth.app.options.authDomain;
+    }
+    if (typeof host.authDomain === 'string') return host.authDomain;
+    return '';
+  }
+  function canUseSameOriginRedirect() {
+    var domain = currentAuthDomain();
+    var hostName = (typeof location !== 'undefined' && location && typeof location.hostname === 'string') ? location.hostname : '';
+    return !!(domain && hostName && domain === hostName);
+  }
+  // Mobile browsers (iPhone/iPad/iPod, iPadOS desktop-mode Safari, iOS Chrome
+  // CriOS, iOS Firefox FxiOS, Android, any UA with Mobile) use same-tab
+  // signInWithRedirect when auth is same-origin, instead of a popup.
+  function isMobileSignInBrowser() {
+    var nav = (typeof navigator !== 'undefined' && navigator) ? navigator : null;
+    if (!nav) return false;
+    var ua = typeof nav.userAgent === 'string' ? nav.userAgent : '';
+    if (/iPhone|iPad|iPod|CriOS|FxiOS|Android|Mobile/i.test(ua)) return true;
+    if (/Macintosh/i.test(ua) && typeof nav.maxTouchPoints === 'number' && nav.maxTouchPoints > 1) return true;
+    return false;
+  }
+  var GOOGLE_BLOCKED_MSG = 'Allow pop-ups for this site in Safari and tap Try Google again, or sign in with email below.';
+  var GOOGLE_REDIRECT_RECOVERY_MSG = 'Google sign-in did not finish. Tap Try Google again, or sign in with email below.';
 
   function isPopupBlockedCode(code) {
     return code === 'auth/popup-blocked'
       || code === 'auth/cancelled-popup-request'
       || code === 'auth/operation-not-supported-in-this-environment'
       || code === 'auth/operation-not-supported';
-  }
-  function clearPopupWatch() {
-    if (!popupWatch) return;
-    if (popupWatch.timer) clearTimeout(popupWatch.timer);
-    if (popupWatch.onBlur && typeof window !== 'undefined') window.removeEventListener('blur', popupWatch.onBlur);
-    if (popupWatch.onFocus && typeof window !== 'undefined') window.removeEventListener('focus', popupWatch.onFocus);
-    if (popupWatch.onVis && typeof document.removeEventListener === 'function') {
-      document.removeEventListener('visibilitychange', popupWatch.onVis);
-    }
-    popupWatch = null;
   }
   // Hide the normal join actions (Google, email, guest) so a blocked
   // notice replaces that block instead of sitting next to it. The 18+
@@ -90,10 +115,10 @@
     if (box) box.hidden = true;
     setJoinActionsHidden(false);
   }
-  function showGoogleBlockedSheet() {
+  function showGoogleBlockedSheet(msg) {
     var err = document.getElementById('cv-login-err');
     if (err) {
-      err.textContent = GOOGLE_BLOCKED_MSG;
+      err.textContent = msg || GOOGLE_BLOCKED_MSG;
       err.classList.add('show');
     }
     setJoinActionsHidden(true);
@@ -226,6 +251,112 @@
     }
   }
 
+  // iPhone Safari (Block Pop-ups ON) only allows window.open() while the tap's
+  // call stack is still running. Firebase compat 10.12.2 opens its Google popup
+  // later: PopupOperation.execute() awaits resolver._initialize(), the resolver
+  // awaits selectUnderlyingResolver(), and browser _openPopup() awaits
+  // _getAppCheckToken() (App Check is active on subx.it) before window.open().
+  // So open a blank popup NOW, inside the tap, and hand it to Firebase when the
+  // SDK calls window.open() a few ticks later. If the blank popup itself is
+  // blocked, change nothing and let Firebase report auth/popup-blocked.
+  //
+  // Hardening (Aegis K1 on PR #136):
+  //  - one Google popup attempt at a time (googlePopupInFlight) and a unique
+  //    window name per reservation, so a second tap can never reuse or blank a
+  //    popup already handed to Firebase;
+  //  - the shim only hands the reserved popup to an https://<authDomain>/__/auth/handler
+  //    URL; every other window.open() call passes straight through;
+  //  - a hard 5 s timeout restores window.open and closes an unused blank popup
+  //    if Firebase never calls window.open and never settles.
+  var googlePopupInFlight = false;
+  var googlePopupSeq = 0;
+  var googlePopupActive = null;
+  var GOOGLE_POPUP_HARD_TIMEOUT_MS = 5000;
+  var GOOGLE_POPUP_BUTTON_IDS = ['cv-google-login', 'cv-google-retry', 'cv-continue-google'];
+
+  function setGooglePopupButtonsDisabled(disabled) {
+    for (var i = 0; i < GOOGLE_POPUP_BUTTON_IDS.length; i++) {
+      var b = document.getElementById(GOOGLE_POPUP_BUTTON_IDS[i]);
+      if (!b) continue;
+      try {
+        b.disabled = !!disabled;
+        if (disabled) b.setAttribute('aria-disabled', 'true');
+        else b.removeAttribute('aria-disabled');
+      } catch (e) {}
+    }
+  }
+
+  function endGooglePopupAttempt(attempt) {
+    if (attempt && googlePopupActive !== attempt) return;
+    googlePopupActive = null;
+    googlePopupInFlight = false;
+    setGooglePopupButtonsDisabled(false);
+  }
+
+  function isFirebaseAuthHandlerUrl(url) {
+    if (url === undefined || url === null) return false;
+    var s = String(url);
+    if (!s || typeof URL !== 'function') return false;
+    var parsed;
+    try { parsed = new URL(s); } catch (e) { return false; }
+    if (parsed.protocol !== 'https:') return false;
+    if (parsed.pathname !== '/__/auth/handler') return false;
+    var domain = currentAuthDomain();
+    if (!domain && typeof location !== 'undefined' && location && typeof location.hostname === 'string') {
+      domain = location.hostname;
+    }
+    return !!domain && parsed.hostname === String(domain).toLowerCase();
+  }
+
+  function reserveGooglePopupForTap(attempt) {
+    var w = (typeof window !== 'undefined') ? window : null;
+    if (!w || typeof w.open !== 'function') return function () {};
+    var reserved = null;
+    var popupName = 'subx-google-signin-' + (++googlePopupSeq);
+    try { reserved = w.open('', popupName); } catch (e) { reserved = null; }
+    if (!reserved) return function () {};
+    attempt.reserved = reserved;
+    var origOpen = w.open;
+    var handedOff = false;
+    var released = false;
+    var hardTimer = null;
+    function clearHardTimer() {
+      if (hardTimer !== null) {
+        clearTimeout(hardTimer);
+        hardTimer = null;
+      }
+    }
+    function shim(url, name, features) {
+      if (!handedOff && !released && reserved && !reserved.closed && isFirebaseAuthHandlerUrl(url)) {
+        handedOff = true;
+        clearHardTimer();
+        if (w.open === shim) w.open = origOpen;
+        try { reserved.location.href = url; } catch (e2) {}
+        try { reserved.focus(); } catch (e3) {}
+        return reserved;
+      }
+      // Not the Firebase auth handler (or already handed off): pass straight
+      // through and leave the shim armed until the real handler call, settle, or timeout.
+      return origOpen.apply(w, arguments);
+    }
+    w.open = shim;
+    hardTimer = setTimeout(function () {
+      hardTimer = null;
+      if (handedOff || released) return;
+      released = true;
+      if (w.open === shim) w.open = origOpen;
+      try { if (reserved && !reserved.closed) reserved.close(); } catch (e5) {}
+      endGooglePopupAttempt(attempt);
+    }, GOOGLE_POPUP_HARD_TIMEOUT_MS);
+    return function releaseReservedPopup() {
+      clearHardTimer();
+      if (handedOff || released) return;
+      released = true;
+      if (w.open === shim) w.open = origOpen;
+      try { if (reserved && !reserved.closed) reserved.close(); } catch (e4) {}
+    };
+  }
+
   function onGoogleClick() {
     var fbAuth = host.fbAuth;
     var err = document.getElementById('cv-login-err');
@@ -241,17 +372,23 @@
       err.classList.add('show');
       return;
     }
+    // Re-entrancy guard (Aegis K1): while a Google popup attempt is in flight,
+    // a second tap must not open or blank another reservation. Focus the
+    // existing popup if it is still open and return.
+    if (googlePopupInFlight) {
+      var activePopup = googlePopupActive && googlePopupActive.reserved;
+      if (activePopup && !activePopup.closed) {
+        try { activePopup.focus(); } catch (eFocus) {}
+      }
+      return;
+    }
     err.textContent = '';
     err.classList.remove('show');
     hideGoogleBlockedSheet();
-    clearPopupWatch();
     host.markAuthLand();
     clearGoogleRedirect();
     var provider = new firebase.auth.GoogleAuthProvider();
-    var startedAt = Date.now();
-    var lostFocus = false;
     function finishGoogle(cred) {
-      clearPopupWatch();
       hideGoogleBlockedSheet();
       clearGoogleRedirect();
       var u = cred && cred.user;
@@ -276,66 +413,87 @@
       err.classList.add('show');
     }
     function redirectGoogle() {
-      clearPopupWatch();
-      rememberGoogleRedirect();
+      var directMobile = !!(arguments.length && arguments[0]);
+      var recoveryMsg = directMobile ? GOOGLE_REDIRECT_RECOVERY_MSG : GOOGLE_BLOCKED_MSG;
+      // Never redirect cross-origin: iOS Safari ITP partitions third-party
+      // firebaseapp.com storage and causes an infinite sign-in loop.
+      if (!canUseSameOriginRedirect()) {
+        clearGoogleRedirect();
+        showGoogleBlockedSheet(recoveryMsg);
+        return Promise.resolve();
+      }
+      // Fail-closed single-attempt sessionStorage guard: if storage is
+      // unavailable or a redirect is already pending, show the blocked sheet.
+      if (peekGoogleRedirect() || !rememberGoogleRedirect()) {
+        clearGoogleRedirect();
+        showGoogleBlockedSheet(recoveryMsg);
+        return Promise.resolve();
+      }
       var box = document.getElementById('cv-google-blocked');
       if (box) box.hidden = true;
-      // Replace the normal button block with a single status line while
-      // the redirect starts. Do not add a second set of buttons.
       setJoinActionsHidden(true);
       if (err) {
-        err.textContent = 'Google popup sign-in could not open. Trying another sign-in method.';
+        err.textContent = directMobile
+          ? 'Continuing with Google\u2026'
+          : 'Google popup sign-in could not open. Trying another sign-in method.';
         err.classList.add('show');
       }
-      return fbAuth.signInWithRedirect(provider).catch(function (e2) {
+      return fbAuth.signInWithRedirect(provider).catch(function () {
         clearGoogleRedirect();
-        showGoogleBlockedSheet();
+        showGoogleBlockedSheet(recoveryMsg);
       });
-    }
-    function treatAsBlocked() {
-      clearPopupWatch();
-      // Popup-first, then redirect. This is the v1.2.9 design. An empty
-      // redirect result must not start another redirect (that loop is
-      // handled in handleRedirectResult).
-      redirectGoogle();
-    }
-    function watchForBlockedPopup() {
-      var onBlur = function () { lostFocus = true; };
-      var onVis = function () {
-        if (document.hidden || document.visibilityState === 'hidden') lostFocus = true;
-      };
-      popupWatch = { timer: null, onBlur: onBlur, onVis: onVis };
-      if (typeof window !== 'undefined' && window.addEventListener) {
-        window.addEventListener('blur', onBlur);
-      }
-      if (typeof document.addEventListener === 'function') {
-        document.addEventListener('visibilitychange', onVis);
-      }
-      popupWatch.timer = setTimeout(function () {
-        if (popupWatch && !lostFocus) treatAsBlocked();
-      }, POPUP_BLOCK_MS);
     }
     function onPopupError(e) {
       var code = e && e.code;
-      var soon = (Date.now() - startedAt) <= POPUP_SOON_MS;
-      if (isPopupBlockedCode(code) || (code === 'auth/popup-closed-by-user' && soon && !lostFocus)) {
-        treatAsBlocked();
+      if (isPopupBlockedCode(code)) {
+        if (canUseSameOriginRedirect()) {
+          redirectGoogle();
+        } else {
+          showGoogleBlockedSheet();
+        }
         return;
       }
-      clearPopupWatch();
       failGoogle(e);
     }
-    // Call popup in this tap. If the popup is blocked (or never opens),
-    // fall back to signInWithRedirect in the same turn.
-    watchForBlockedPopup();
-    fbAuth.signInWithPopup(provider).then(function (cred) {
+    // Mobile + same-origin authDomain (e.g. subx.it with sameOriginAuth): go
+    // straight to same-tab signInWithRedirect. No popup is reserved and
+    // signInWithPopup is never called. redirectGoogle() keeps the same-origin
+    // guard and the fail-closed single-attempt sessionStorage guard.
+    if (canUseSameOriginRedirect() && isMobileSignInBrowser()) {
+      redirectGoogle(true);
+      return;
+    }
+    // Reserve the popup window synchronously inside this tap gesture (see
+    // reserveGooglePopupForTap). Never run an auto-redirect timer so Safari
+    // users have time to tap Allow.
+    var attempt = { reserved: null };
+    googlePopupInFlight = true;
+    googlePopupActive = attempt;
+    setGooglePopupButtonsDisabled(true);
+    var releaseReservedPopup = reserveGooglePopupForTap(attempt);
+    var popupPromise;
+    try {
+      popupPromise = fbAuth.signInWithPopup(provider);
+    } catch (syncErr) {
+      releaseReservedPopup();
+      endGooglePopupAttempt(attempt);
+      throw syncErr;
+    }
+    Promise.resolve(popupPromise).then(function (cred) {
+      releaseReservedPopup();
+      endGooglePopupAttempt(attempt);
       return finishGoogle(cred);
-    }).catch(onPopupError);
+    }).catch(function (e) {
+      releaseReservedPopup();
+      endGooglePopupAttempt(attempt);
+      return onPopupError(e);
+    });
   }
 
   function handleRedirectResult() {
     var fbAuth = host.fbAuth;
     if (!fbAuth) return Promise.resolve();
+    if (peekGoogleRedirect()) setAuthPendingAttr(true);
     return fbAuth.getRedirectResult().then(function (cred) {
       var u = cred && cred.user;
       if (u) {
@@ -353,7 +511,11 @@
       // Empty result after a pending redirect: do not retry or redirect again.
       if (peekGoogleRedirect() && !(fbAuth && fbAuth.currentUser)) {
         clearGoogleRedirect();
-        showGoogleBlockedSheet();
+        showGoogleBlockedSheet(
+          (canUseSameOriginRedirect() && isMobileSignInBrowser())
+            ? GOOGLE_REDIRECT_RECOVERY_MSG
+            : GOOGLE_BLOCKED_MSG
+        );
         host.setAuthOpenWhenReady(true);
       }
     }).catch(function (e) {
