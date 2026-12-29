@@ -1759,3 +1759,23 @@ body .name-prompt.age-attest { z-index: 9600; box-sizing: border-box; }
   padding: 0.4rem 0.25rem;
 }
 .age-attest .name-prompt-actions #age-attest-go { min-height: 44px; padding: 0.4rem 1rem; }
+
+/* 18+ consent links meet WCAG AA; disabled Continue remains legible but visibly inactive. */
+.age-attest .conv-modal-check a {
+  color: var(--gold);
+  text-decoration: underline;
+}
+.age-attest .conv-modal-check a:hover,
+.age-attest .conv-modal-check a:focus-visible {
+  color: var(--text);
+}
+.age-attest .name-prompt-actions #age-attest-go:disabled {
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--text-muted);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  opacity: 1;
+  cursor: not-allowed;
+}
