@@ -296,24 +296,22 @@
   "rail": {
     "kind": "f1-calendar",
     "title": "Room Brief",
-    "kicker": "Austin · Pre-Race",
-    "meta": "United States GP · Circuit of the Americas · Pre-Race · R18",
-    "footer": "United States GP · Pre-Race at Circuit of the Americas. Official F1.com outbound only. Not live timing. Preview.",
+    "kicker": "Race weekends and results",
+    "meta": "Race weekends and results",
+    "footer": "Race weekends and results. Official F1.com outbound only. Not live timing.",
     "endpoint": "https://api.jolpi.ca/ergast/f1/current/next.json",
     "openf1": "https://api.openf1.org/v1",
     "maxCards": 3,
     "cmo": {
-      "title": "United States GP",
-      "state": "Austin · Pre-Race",
-      "next": "Next: FP1 · Fri 11:30 AM MT"
+      "state": "Next race weekend"
     },
     "outbound": [
       {
         "tag": "Next",
         "topic": "next",
-        "headline": "Next: FP1 · Fri 11:30 AM MT",
-        "snippet": "COTA · round 18. FP2 Fri 3:00 PM · FP3 Sat 11:30 AM · Quali Sat 3:00 PM · Race Sun 2:00 PM MT. Jolpica 2026/18.",
-        "meta": "Pre-Race",
+        "headline": "Season complete",
+        "snippet": "The 2026 season is over. Latest result: Abu Dhabi Grand Prix.",
+        "meta": "Season complete",
         "url": "https://www.formula1.com/en/racing/2026"
       },
       {
@@ -335,7 +333,7 @@
     ],
     "porch": {
       "topic": "porch",
-      "prompt": "Who are you sitting with for the United States GP?",
+      "prompt": "Who are you sitting with this race weekend?",
       "dwellMs": 9000,
       "options": [
         "Driver",

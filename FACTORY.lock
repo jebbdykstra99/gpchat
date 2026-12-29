@@ -4,7 +4,7 @@
   "room": "gpchat",
   "siteId": "gpchat",
   "files": {
-    "factory.js": "87a6e29acfc1b393e4e9408082d7803c3bcd08c63ecfe5d6946bac58258f1e69",
+    "factory.js": "60f6e0576270b52dd88cb860c68ba402b7c1bc239be6b8c09bfbda0df62eae8d",
     "factory-more.js": "6c31fe7d9af0477b74a977a25e432fdd5ee5700de8cf15d5391045186a08980e",
     "factory-signin.js": "219642b2b363d1c280daa0474bd174831bf3f21050829ae152bb1057620040a3",
     "styles.css": "a85f0a8d39546de58d28eae71943f3990d36aae31ea4bbdfcd506d15dd216e8e",

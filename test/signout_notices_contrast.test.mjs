@@ -10,7 +10,11 @@ const root = path.resolve(process.argv[2] || path.join(here, '..'));
 const mode = process.argv[3] || (fs.existsSync(path.join(root, 'factory', 'factory-signin.js')) ? 'master' : 'room');
 const base = mode === 'master' ? path.join(root, 'factory') : root;
 const read = f => fs.readFileSync(path.join(base, f), 'utf8');
-const css = read(mode === 'master' || !fs.existsSync(path.join(base, 'factory-shell.css')) ? 'styles.css' : 'factory-shell.css');
+const coreSrc = read('factory.js');
+// gpchat is a fork whose own 18+ consent rules live in styles.css; the shared-shell copy it loads
+// (factory-shell.css) carries the shell's html[data-subx-shell] consent rules instead.
+const gpFork = mode === 'room' && coreSrc.includes('age-attest-go');
+const css = read(mode === 'master' || gpFork || !fs.existsSync(path.join(base, 'factory-shell.css')) ? 'styles.css' : 'factory-shell.css');
 const signin = read('factory-signin.js');
 const core = read('factory.js');
 
