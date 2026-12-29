@@ -1,0 +1,7 @@
+{
+  "source": "jebbdykstra99/subx-factory",
+  "path": "tools/gate",
+  "gate_version": "1.0.0",
+  "upstream_sha": "0e4501f52087871bef0540314c671a6a4909a877",
+  "vendored_at": "2026-12-29"
+}

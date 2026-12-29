@@ -1,0 +1,90 @@
+{
+  "gate_version": "1.0.0",
+  "head": "bafa207c3a25827a1391a0ffecd4590e28c831d5",
+  "base_main": "ef26c5e865e93ed668bd695c18ea3fd910f1d01c",
+  "merge_base": "ef26c5e865e93ed668bd695c18ea3fd910f1d01c",
+  "merge_tree": "ec5436196071d9f5ea5739f644f71dd66b31f118",
+  "mode": "merge-result",
+  "warn_only": true,
+  "merge_tests": {
+    "command": "node tools/gate/gate.mjs --selftest",
+    "ok": true,
+    "exitCode": 0,
+    "summary": "  [PASS] G9         planted setTimeout/waitForTimeout in test |   [PASS] G10        planted failing repro check |   [PASS] G11        planted unpinned workflow + npm install + Node 20"
+  },
+  "rules": [
+    {
+      "id": "G1",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "G2",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "G3",
+      "status": "pass",
+      "findings": [],
+      "meta": {
+        "merge_tree": "ec5436196071d9f5ea5739f644f71dd66b31f118",
+        "behind_by": 0,
+        "merge_base": "ef26c5e865e93ed668bd695c18ea3fd910f1d01c"
+      }
+    },
+    {
+      "id": "G4",
+      "status": "warn",
+      "findings": [
+        {
+          "file": "FACTORY.lock",
+          "line": 0,
+          "msg": "FACTORY.lock SHA-256 mismatch for factory.js: pinned 87a6e29acfc1..., actual 9eb16449ed01..."
+        }
+      ],
+      "would_fail": true
+    },
+    {
+      "id": "G5",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "G6",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "G7",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "G8",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "G9",
+      "status": "warn",
+      "findings": [
+        {
+          "file": "test/signout_notices_contrast.test.mjs",
+          "line": 123,
+          "msg": "Potential flaky real-time wait (setTimeout(>0)); use fake timers/injected clock or add // gate-allow-timing: <reason>"
+        }
+      ]
+    },
+    {
+      "id": "G10",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "G11",
+      "status": "pass",
+      "findings": []
+    }
+  ]
+}
