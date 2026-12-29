@@ -1,0 +1,33 @@
+{
+  "mode": "warn-only",
+  "baseRef": "origin/main",
+  "publicGlobs": [
+    "*.html",
+    "articles/**",
+    "factory*.js",
+    "styles.css"
+  ],
+  "internalDocGlobs": [
+    "docs/**",
+    "*.md"
+  ],
+  "assetRoots": [
+    ".",
+    "assets"
+  ],
+  "pins": [
+    {
+      "type": "factory-lock",
+      "file": "FACTORY.lock"
+    }
+  ],
+  "flags": {},
+  "piiAllowlist": [],
+  "checkGrokPublicLabels": false,
+  "checkDashesPublic": false,
+  "privacyPages": [
+    "privacy.html"
+  ],
+  "reproChecks": [],
+  "testCommand": "node tools/gate/gate.mjs --selftest"
+}
