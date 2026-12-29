@@ -1,6 +1,6 @@
 {
   "gate_version": "1.0.0",
-  "head": "bcbad4ac3095d5689dcdbbd6f61de15347005ff6",
+  "head": "bafa207c3a25827a1391a0ffecd4590e28c831d5",
   "base_main": "ef26c5e865e93ed668bd695c18ea3fd910f1d01c",
   "merge_base": "ef26c5e865e93ed668bd695c18ea3fd910f1d01c",
   "merge_tree": "ec5436196071d9f5ea5739f644f71dd66b31f118",
@@ -20,35 +20,8 @@
     },
     {
       "id": "G2",
-      "status": "warn",
-      "findings": [
-        {
-          "file": "tools/gate/selftest.mjs",
-          "line": 78,
-          "msg": "G2a: Invalid RegExp() pattern: Invalid regular expression: /[unterminated/: Unterminated character class"
-        },
-        {
-          "file": "tools/gate/selftest.mjs",
-          "line": 84,
-          "msg": "G2b: String-built RegExp(\"[d]+\") uses literal d/w/s class (lost backslash?)"
-        },
-        {
-          "file": "tools/gate/selftest.mjs",
-          "line": 85,
-          "msg": "G2b: String-built RegExp(\"[d]+\") uses literal d/w/s class (lost backslash?)"
-        },
-        {
-          "file": "tools/gate/selftest.mjs",
-          "line": 93,
-          "msg": "G2c: Suspicious literal-letter regex /^d+$/ (missing backslash before d/w/s?)"
-        },
-        {
-          "file": "tools/gate/selftest.mjs",
-          "line": 94,
-          "msg": "G2c: Suspicious literal-letter regex /^d+$/ (missing backslash before d/w/s?)"
-        }
-      ],
-      "would_fail": true
+      "status": "pass",
+      "findings": []
     },
     {
       "id": "G3",
@@ -79,25 +52,8 @@
     },
     {
       "id": "G6",
-      "status": "warn",
-      "findings": [
-        {
-          "file": "tools/gate/selftest.mjs",
-          "line": 174,
-          "msg": "G6a: Unregistered feature flag UNREG_ENABLED — register flag and declare default in gate.config.json"
-        },
-        {
-          "file": "tools/gate/selftest.mjs",
-          "line": 174,
-          "msg": "G6a: Unregistered feature flag MY_MODE — register flag and declare default in gate.config.json"
-        },
-        {
-          "file": "tools/gate/selftest.mjs",
-          "line": 174,
-          "msg": "G6a: Unregistered feature flag MY_MODE — register flag and declare default in gate.config.json"
-        }
-      ],
-      "would_fail": true
+      "status": "pass",
+      "findings": []
     },
     {
       "id": "G7",
